@@ -45,7 +45,7 @@ const SHIPS = (() => {
   const draw = k => `<svg viewBox="0 0 240 100" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Drawing of ${T[k].a}"><rect width="240" height="100" fill="#dcecf3"/><path d="M0 72L22 60L48 66L74 54L104 68L150 72H240V78H0Z" fill="#a9c4b4" opacity=".55"/><rect y="70" width="240" height="30" fill="#5aa3bd"/>${D[k]()}${wave(80, '#3f8dab', 1)}${wave(88, '#2f7793', 1)}</svg>`;
 
   /* photos kept with the site. PHOTO: a real photo of a typical ship of that kind. OWN: a photo of that very ship, by its MMSI number, with who took it. Add the file to brand/ships/ and a line here */
-  const PHOTO = {}, OWN = {};
+  const PHOTO = Object.fromEntries(['ferry', 'fast', 'cruise', 'cargo', 'tanker', 'fishing', 'tug', 'yacht', 'patrol'].map(k => [k, { f: k + '.webp', by: 'Adobe Stock' }])), OWN = {};
   const pic = (k, m, name) => { const o = OWN[m], f = o || PHOTO[k]; return `<figure class="shp">${f ? `<img src="brand/ships/${f.f}" alt="${o ? 'Photo of ' + name : 'Photo of ' + T[k].a}" width="480" height="200" data-k="${k}">` : draw(k)}<figcaption>${o ? `Photo of this ship: ${f.by}` : f ? `Photo of ${T[k].a}, not this exact ship. ${f.by}` : `Drawing of ${T[k].a}, not this exact ship.`}</figcaption></figure>`; };
   const NAMES = Object.keys(T);
   return { T, NAMES, kind, hull, badge, draw, pic };
