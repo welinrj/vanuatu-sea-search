@@ -92,6 +92,7 @@ footer{padding:0;background:var(--ground);color:#e9e2d3;font-family:Arial,sans-s
 .ring{width:26px;height:26px;flex:none;animation:turn 2.4s linear infinite}@keyframes turn{to{transform:rotate(360deg)}}#msg.wait{display:flex;align-items:center;gap:12px;color:var(--ink);font-size:15px;min-height:44px}
 @media(max-width:860px){.ph{width:27%;clip-path:polygon(24px 0,100% 0,100% 100%,0 100%)}.ph::after{clip-path:polygon(32px 0,100% 0,100% 100%,8px 100%);background-position:42% 48%;background-size:auto 128%}header::after{display:none}.tt{padding-right:27vw}header h1{font-size:clamp(14px,4.200vw,17px);white-space:nowrap}.tt p{font-size:clamp(11.500px,3.200vw,13px);white-space:nowrap}.lg{padding:7px 20px 7px 6px}.lg img{height:46px}.tt{padding-left:34px;margin-left:-20px}.tt::before{width:28px;clip-path:polygon(0 0,8px 0,100% 50%,8px 100%,0 100%,20px 50%)}.lg{clip-path:polygon(0 0,calc(100% - 20px) 0,100% 50%,calc(100% - 20px) 100%,0 100%)}}
 #back{position:absolute;left:50%;top:12px;transform:translateX(-50%);z-index:900;background:var(--org);color:#1d2420;border:2px solid #fff;border-radius:4px;font-weight:bold;min-height:46px;padding:0 16px;box-shadow:0 2px 8px #0006;white-space:nowrap}#back[hidden]{display:none}
+#toast{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:2500;background:#252e29;color:#fff;border-left:6px solid var(--org);border-radius:4px;padding:6px 8px 6px 16px;display:flex;gap:18px;align-items:center;font-size:16px;box-shadow:0 3px 12px #0007}#toast[hidden]{display:none}#toast button{background:none;border:0;color:var(--gold);font-weight:bold;text-decoration:underline;min-height:44px;padding:0 12px}
 /* report */
 #rep{position:fixed;inset:0;z-index:3000;background:#fff;overflow-y:auto;overscroll-behavior:contain}#rep[hidden]{display:none}body.rep{overflow:hidden}.rbar{position:sticky;top:0;z-index:2;background:var(--ground);border-bottom:4px solid var(--org);padding:10px 16px 10px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}.rbar .b2{border-color:var(--org);background:#fff;font-size:15px;font-weight:bold}.rbar .b2:disabled{opacity:.5}.rbar #repx{margin-left:auto}.rbar p{flex-basis:100%;color:#fff;margin:0}.rbar p:empty{display:none}
 #report{max-width:820px;margin:0 auto;padding:18px 16px 48px}#report h3{margin:24px 0 6px}#report table:not(.com) td:first-child{width:38%;color:var(--mut)}#report td:last-child,#report th:last-child{text-align:left}#report .com th{background:#252e29;color:#fff;padding:7px 6px}#report .com td{padding:8px 6px}#report figure{margin:14px 0 0}#report figure img{width:100%;display:block}#report figcaption{font-size:13px;margin-top:8px}.key2{display:flex;flex-wrap:wrap;gap:2px 14px;margin:4px 0}.key2 i{display:inline-block;width:13px;height:11px;margin-right:5px;vertical-align:-1px}
@@ -114,11 +115,12 @@ footer{padding:0;background:var(--ground);color:#e9e2d3;font-family:Arial,sans-s
  <div class="chips" id="days"></div><input id="date" type="date" aria-label="Date" hidden>
  <div class="chips" id="parts"></div>
  <button class="go" id="run" type="button">Show where to search</button><p id="msg" role="status" class="mut"></p>
+ <button class="b2 wide" type="button" id="clear"><svg class="bi" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6.500 7l1 13h9l1-13M10 11v5M14 11v5"/></svg>Clear</button>
  <a class="b2 wide" id="sms1" href="#"><svg class="bi" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4.500h18v12H10l-4.500 4v-4H3z"/></svg>No internet? Send this as a text message</a>
  <button class="link" type="button" id="ex" hidden>Try an example</button>
 </div>
 <div class="pane" id="p-cond" hidden>
- <button class="link" type="button" id="new">New incident</button>
+ <button class="b2 wide" type="button" id="new" style="margin:0 0 14px"><svg class="bi" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6.500 7l1 13h9l1-13M10 11v5M14 11v5"/></svg>Clear and start again</button>
  <div id="res"></div>
  <div class="calls"><a class="go" href="tel:22222">Call Police Port Vila<br>22 222</a><a class="go" href="tel:36222">Call Police Santo<br>36 222</a></div>
  <a class="b2 wide" id="sms2" href="#"><svg class="bi" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4.500h18v12H10l-4.500 4v-4H3z"/></svg>Send this place as a text message</a>
@@ -147,7 +149,8 @@ footer{padding:0;background:var(--ground);color:#e9e2d3;font-family:Arial,sans-s
 <div id="time"><button class="b2" id="play" type="button">Play</button><input id="sl" type="range" min="0" max="1" step="1" value="0" aria-label="Time"><b id="tl">–</b><span class="mut" id="tn"></span></div>
 </section></main>
 <footer><div class="mat" aria-hidden="true"></div><div class="fb"><details><summary>About this tool and how accurate it is</summary><div id="about"></div></details><div class="fr"><img src="brand/logo.webp" alt="" width="105" height="90" loading="lazy"><div><b>Vanua Spatial Solutions</b><a href="mailto:vanua.spatialsolutions@gmail.com">vanua.spatialsolutions@gmail.com</a><p id="foot"></p></div></div></div></footer>
+<div id="toast" role="status" hidden><span>Cleared.</span><button type="button" id="undo">Undo</button></div>
 <div id="rep" role="dialog" aria-modal="true" aria-label="Sea search report" hidden><div class="rbar"><button class="b2" id="repsend" type="button" hidden>Send</button><button class="b2" id="repdl" type="button">Save PDF</button><button class="b2" id="repcopy" type="button">Copy text</button><button class="b2" id="repx" type="button">Close</button><p id="msg4" role="status"></p></div><article id="report"></article></div>
 <script src="lib/leaflet.js"></script>
-<script src="v-d88f7dd9/engine.js"></script><script src="v-d88f7dd9/road.js"></script><script src="v-d88f7dd9/feeds.js"></script><script src="v-d88f7dd9/app.js"></script>
+<script src="v-8939e359/engine.js"></script><script src="v-8939e359/road.js"></script><script src="v-8939e359/feeds.js"></script><script src="v-8939e359/app.js"></script>
 </body></html>
