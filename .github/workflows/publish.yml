@@ -2,7 +2,7 @@ name: Publish site and sea currents
 # The source is on main. This file is also on gh-pages, because GitHub runs schedules only from the default branch.
 on:
   push: { branches: [main] }
-  schedule: [{ cron: '23 2,8,14,20 * * *' }]
+  schedule: [{ cron: '23 2,5,8,11,14,17,20,23 * * *' }]
   workflow_dispatch:
 permissions: { contents: write }
 concurrency: { group: publish, cancel-in-progress: false }
