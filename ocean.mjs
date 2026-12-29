@@ -1,0 +1,25 @@
+/* Collects sea currents (US Navy HYCOM ESPC-D-V02, tide included) for Vanuatu and writes small files the page can read without a server.
+   node ocean.mjs <folder with the site> [folder with the last published files]   Older days are kept from the last run; recent and forecast days are renewed. */
+import fs from 'node:fs'; import path from 'node:path';
+const [OUT, OLD] = process.argv.slice(2), B = 'https://tds.hycom.org/thredds/dodsC/', H = 3600e3, DAY = 24 * H, E0 = Date.UTC(2000, 0, 1), BACK = +(process.env.BACK || 24), wait = ms => new Promise(r => setTimeout(r, ms));
+/* 0.08 degree grid from 23 S 162 E, cut in tiles of 40 x 40 cells that share an edge row and column */
+const I0 = 1425, J0 = 2025, NY = 161, NX = 161, TS = 40, D = .08, lat0 = -80 + I0 * .04, lon0 = J0 * .08;
+async function text(u) { let e; for (let k = 0; k < 6; k++) { if (k) await wait(4000 * k); try { const r = await fetch(u.replace(/\[/g, '%5B').replace(/\]/g, '%5D'), { signal: AbortSignal.timeout(240e3) }); if (r.ok) return await r.text(); e = new Error('HYCOM ' + r.status); if (r.status < 500) break; } catch (x) { e = new Error('HYCOM ' + (x.cause?.code || x.name)); } } throw e; }
+const AX = {}; async function axis(ds) { if (AX[ds]) return AX[ds]; const n = +(await text(`${B}${ds}.dds`)).match(/time\[time = (\d+)\]/)[1]; let e = E0; if (ds.startsWith('FMRC')) { const das = await text(`${B}${ds}.das`), a = das.slice(das.search(/\n\s+time \{/)); e = Date.parse(a.match(/hours since ([\d-]+[ T][\d:.]+)/)[1].replace(' ', 'T').replace(/\.\d+$/, '') + 'Z'); }
+  const s = await text(`${B}${ds}.ascii?time[0:1:${n - 1}]`); return AX[ds] = s.split(`time[${n}]`).pop().trim().split(/,\s*/).map(x => e + x * H); }
+async function day(d) { /* eight 3-hourly fields, in cm/s */ const recent = d > Date.now() - 7 * DAY, set = v => recent ? 'FMRC_ESPC-D-V02_uv3z/FMRC_ESPC-D-V02_uv3z_best.ncd' : `ESPC-D-V02/${v}3z`, r = {};
+  for (const v of ['u', 'v']) { const ds = set(v), T = await axis(ds), a = T.findIndex(t => Math.abs(t - d) < H), b = T.findIndex(t => Math.abs(t - d - 21 * H) < H); if (a < 0 || b !== a + 7) return null;
+    const s = await text(`${B}${ds}.ascii?water_${v}[${a}:1:${b}][0:1:0][${I0}:2:${I0 + 2 * (NY - 1)}][${J0}:1:${J0 + NX - 1}]`), k = /Int16 water_/.test(s) ? .1 : 100, o = new Array(8 * NY * NX).fill(null); let n = 0;
+    for (const m of s.matchAll(/^\[(\d+)\]\[0\]\[(\d+)\], (.*)$/gm)) { n++; m[3].split(', ').forEach((x, c) => { const q = +x * k; if (q === q && Math.abs(q) < 600) o[(+m[1] * NY + +m[2]) * NX + c] = Math.round(q); }); } if (n !== 8 * NY) throw new Error('Incomplete reply for ' + new Date(d).toISOString()); r[v] = o; } return r; }
+const cut = (r, i0, j0, ny, nx, st) => { const f = o => { const a = []; for (let n = 0; n < 8; n++) for (let i = 0; i < ny; i++) for (let j = 0; j < nx; j++) a.push(o[(n * NY + i0 + i * st) * NX + j0 + j * st]); return a; }; return { u: f(r.u), v: f(r.v) }; };
+/* null is written as an empty slot to keep files small */
+const pack = o => JSON.stringify({ u: o.u.map(x => x ?? '').join(), v: o.v.map(x => x ?? '').join() });
+const dir = path.join(OUT, 'ocean'), old = OLD && path.join(OLD, 'ocean'); fs.mkdirSync(dir, { recursive: true }); const name = d => new Date(d).toISOString().slice(0, 10).replace(/-/g, ''), today = Math.floor(Date.now() / DAY) * DAY; let had = []; try { had = JSON.parse(fs.readFileSync(path.join(old, 'index.json'))).days; } catch {}
+const days = []; let failed = 0;
+const one = async k => { const d = today + k * DAY, n = name(d); const keep = () => { fs.cpSync(path.join(old, n), path.join(dir, n), { recursive: true }); days.push(n); };
+  if (k < -4 && had.includes(n)) { keep(); return; } let r = null; try { r = await day(d); } catch (e) { failed++; console.log(n, e.message); if (had.includes(n)) keep(); return; } if (!r) { console.log(n, 'not available'); if (k <= 0 && had.includes(n)) keep(); return; }
+  fs.mkdirSync(path.join(dir, n), { recursive: true }); for (let a = 0; a < 4; a++) for (let b = 0; b < 4; b++) fs.writeFileSync(path.join(dir, n, `${a}${b}.json`), pack(cut(r, a * TS, b * TS, TS + 1, TS + 1, 1))); fs.writeFileSync(path.join(dir, n, 'c.json'), pack(cut(r, 0, 0, 54, 54, 3))); days.push(n); console.log(n, 'ok'); };
+/* three at a time, newest first, so a run that is cut short still has the important days */
+const todo = []; for (let k = 0; k <= 6; k++) todo.push(k); for (let k = -1; k >= -BACK; k--) todo.push(k); await axis('FMRC_ESPC-D-V02_uv3z/FMRC_ESPC-D-V02_uv3z_best.ncd').catch(() => {}); await Promise.all([0, 1, 2].map(async () => { while (todo.length) await one(todo.shift()); })); days.sort();
+if (days.length < 5 || !days.includes(name(today))) { console.error('Too little data. The last published files stay in place.'); process.exit(1); }
+fs.writeFileSync(path.join(dir, 'index.json'), JSON.stringify({ updated: Date.now(), days, lat0, lon0, d: D, ts: TS, src: 'US Navy HYCOM ESPC-D-V02, surface current with tide, 0.08 degree, 3-hourly' })); console.log(days.length, 'days saved,', failed, 'failed');

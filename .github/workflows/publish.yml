@@ -1,0 +1,28 @@
+name: Publish site and sea currents
+on:
+  push: { branches: [main] }
+  schedule: [{ cron: '23 1,7,13,19 * * *' }]
+  workflow_dispatch:
+permissions: { contents: write }
+concurrency: { group: publish, cancel-in-progress: false }
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Get the last published currents
+        run: git fetch --depth 1 origin gh-pages && mkdir old && git archive FETCH_HEAD | tar x -C old || mkdir -p old
+      - name: Collect currents, or keep the last ones if the source is down
+        run: |
+          cp -r site out
+          if [ "${{ github.event_name }}" = push ] && [ -f old/ocean/index.json ]; then cp -r old/ocean out/ocean
+          else node ocean.mjs out old || { rm -rf out/ocean; cp -r old/ocean out/ocean; }; fi
+          touch out/.nojekyll
+      - name: Publish
+        run: |
+          cd out && git init -q -b gh-pages && git config user.name "sea-search" && git config user.email "actions@users.noreply.github.com"
+          git add -A && git commit -q -m "Site and currents, $(date -u +%FT%H:%MZ)"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" gh-pages

@@ -1,0 +1,1 @@
+(async()=>{try{for(const r of await navigator.serviceWorker.getRegistrations())await r.unregister();for(const k of await caches.keys())if(k.startsWith('vss-app'))await caches.delete(k);}catch(e){}if(!/[?]new/.test(location.search))location.replace('./?new='+Date.now());})();
