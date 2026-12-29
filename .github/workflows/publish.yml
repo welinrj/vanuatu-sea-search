@@ -1,0 +1,30 @@
+name: Publish site and sea currents
+# The source is on main. This file is also on gh-pages, because GitHub runs schedules only from the default branch.
+on:
+  push: { branches: [main] }
+  schedule: [{ cron: '23 2,5,8,11,14,17,20,23 * * *' }]
+  workflow_dispatch:
+permissions: { contents: write }
+concurrency: { group: publish, cancel-in-progress: false }
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Get the last published currents
+        run: git fetch --depth 1 origin gh-pages && mkdir old && git archive FETCH_HEAD | tar x -C old || mkdir -p old
+      - name: Collect currents, or keep the last ones if the source is down
+        run: |
+          cp -r site out
+          if [ "${{ github.event_name }}" = push ] && [ -f old/ocean/index.json ] && ! git log -1 --format=%B | grep -q "renew currents"; then cp -r old/ocean out/ocean
+          else node ocean.mjs out old || { rm -rf out/ocean; cp -r old/ocean out/ocean; echo "::warning::Currents not renewed, last ones kept"; }; fi
+          touch out/.nojekyll
+      - name: Publish as one commit on top of the fixed base, so the project does not grow
+        run: |
+          git fetch --depth 1 origin pages-base && git worktree add -q pub FETCH_HEAD && cp -r out/. pub/ && cd pub
+          git config user.name "sea-search" && git config user.email "actions@users.noreply.github.com"
+          git add -A && git commit -q -m "Site and currents, $(date -u +%FT%H:%MZ)" && git push -qf origin HEAD:gh-pages
