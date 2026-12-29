@@ -3,7 +3,7 @@
    Velocities m/s, time in ms UTC, positions in degrees. */
 (function (root, make) { if (typeof module === 'object') module.exports = make(); else root.SAR = make(); })(this, function () {
 'use strict';
-const VERSION = '1.0';
+const VERSION = '1.1';
 const R = 6371000, D2R = Math.PI / 180, NM = 1852, HOUR = 3600e3;
 
 /* [downwind slope %, offset cm/s, sd cm/s,  right slope, offset, sd,  left slope, offset, sd]
@@ -101,7 +101,8 @@ async function simulate(o) {
     while ((i + .5) / n > acc && k < objects.length - 1) { k++; acc += objects[k].share / total; }
     const ob = OBJ[objects[k].key]; let la, lo, t, tries = 0;
     do { if (bb) { la = bb[0] + u() * (bb[1] - bb[0]); lo = bb[2] + u() * (bb[3] - bb[2]); t = c.t0 + (2 * u() - 1) * (c.uncH || 0) * HOUR; continue; }
-      const rad = c.radiusNm * NM * Math.sqrt(u()), an = 2 * Math.PI * u();
+      /* a point: the place given is the most likely one, and the chance falls away around it (circular normal, cut at 1.5 x the radius, 86% inside it). Its spread equals that of the even disc used before, so the drift tests still apply. An even disc has no top, and the most likely point was then picked by chance or pushed out by the coast */
+      const rad = c.radiusNm * NM * (seg ? Math.sqrt(u()) : .516 * Math.sqrt(-2 * Math.log(1 - .9862 * u()))), an = 2 * Math.PI * u();
       if (seg) { const f = u(); t = c.t0 + f * (c.t1 - c.t0) + (2 * u() - 1) * (c.uncH || 0) * HOUR; const L = f * seg[seg.length - 1]; let s = 1; while (s < seg.length - 1 && seg[s] < L) s++;
         const q = (L - seg[s - 1]) / Math.max(1, seg[s] - seg[s - 1]); la = c.pts[s - 1][0] + q * (c.pts[s][0] - c.pts[s - 1][0]); lo = c.pts[s - 1][1] + q * (c.pts[s][1] - c.pts[s - 1][1]); }
       else { la = c.lat; lo = c.lon; t = c.t0 + (2 * u() - 1) * (c.uncH || 0) * HOUR; }
