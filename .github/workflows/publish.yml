@@ -18,7 +18,7 @@ jobs:
       - name: Collect currents, or keep the last ones if the source is down
         run: |
           cp -r site out
-          if [ "${{ github.event_name }}" = push ] && [ -f old/ocean/index.json ]; then cp -r old/ocean out/ocean
+          if [ "${{ github.event_name }}" = push ] && [ -f old/ocean/index.json ] && ! git log -1 --format=%B | grep -q "renew currents"; then cp -r old/ocean out/ocean
           else node ocean.mjs out old || { rm -rf out/ocean; cp -r old/ocean out/ocean; }; fi
           touch out/.nojekyll
       - name: Publish
