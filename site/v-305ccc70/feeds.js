@@ -2,11 +2,13 @@
 const FEEDS = (() => {
   const H = 3600e3, day = t => new Date(t).toISOString().slice(0, 10), wait = ms => new Promise(r => setTimeout(r, ms));
   let note = () => {}, store = null; /* store: saved conditions for the training example */
+  /* a service that does not start to answer in time counts as not available, so the backup takes over */
+  async function timed(u, ms) { const c = new AbortController(); let k = setTimeout(() => c.abort(), ms); const stop = () => clearTimeout(k); try { const r = await fetch(u, { signal: c.signal }); stop(); k = setTimeout(() => c.abort(), 6e4); return { r, stop }; } catch (e) { stop(); throw e; } }
   async function get(u) {
     for (let k = 0; k < 4; k++) {
-      let r; try { r = await fetch(u); } catch (e) { throw new Error('OFFLINE'); }
+      let r, x; try { x = await timed(u, u.includes('pacioos') ? 25e3 : 12e3); r = x.r; } catch (e) { throw new Error('OFFLINE'); }
       if (r.status === 429) throw new Error('LIMIT'); /* never keep someone waiting: the backup source takes over at once */
-      if (!r.ok) throw new Error('The weather service refused the request (' + r.status + ').'); return r.json();
+      if (!r.ok) throw new Error('The weather service refused the request (' + r.status + ').'); try { return await r.json(); } catch (e) { throw new Error('OFFLINE'); } finally { x.stop(); }
     } throw new Error('LIMIT'); }
   const uv = (s, d, from) => { const a = d * Math.PI / 180, k = from ? -1 : 1; return s == null || d == null ? [null, null] : [k * s * Math.sin(a), k * s * Math.cos(a)]; };
   const pack = (S, D, from) => { const u = [], v = []; S.forEach((s, i) => { const q = uv(s, D[i], from); u.push(q[0]); v.push(q[1]); }); return { u, v }; };
@@ -24,7 +26,7 @@ const FEEDS = (() => {
   /* where the site has no server of its own, the currents are ready-made files, renewed every 6 hours: fine tiles for short cases, one coarser sheet a day for long ones */
   const OC = document.querySelector('meta[name=ocean]')?.content; let ocI = null;
   const nums = t => { const o = JSON.parse(t), f = x => x.split(',').map(y => y === '' ? null : +y * 10); return { u: f(o.u), v: f(o.v) }; };
-  async function file(f) { for (let k = 0; k < 3; k++) { let r; try { r = await fetch(OC + f); } catch (e) { if (k === 2) throw new Error('OFFLINE'); await wait(1200); continue; } if (r.ok) return r.text(); if (r.status < 500) return null; await wait(1200); } throw new Error('OFFLINE'); }
+  async function file(f) { for (let k = 0; k < 3; k++) { let r, x; try { x = await timed(OC + f, 15e3); r = x.r; } catch (e) { if (k === 2) throw new Error('OFFLINE'); await wait(1200); continue; } if (r.ok) try { return await r.text(); } catch (e) { if (k === 2) throw new Error('OFFLINE'); continue; } finally { x.stop(); } x.stop(); if (r.status < 500) return null; await wait(1200); } throw new Error('OFFLINE'); }
   async function stored(t0, t1, la, lo, pad, coarse) { if (!ocI || Date.now() - ocI.got > H) { const t = await file('index.json?' + Math.floor(Date.now() / 6e5)); if (!t) return null; ocI = { ...JSON.parse(t), got: Date.now() }; } const { ts, lat0, lon0, d, days, updated } = ocI, iso = t => new Date(t).toISOString().slice(0, 10).replace(/-/g, ''), D0 = Math.floor(t0 / 864e5) * 864e5, L = []; for (let x = D0; x <= t1; x += 864e5) L.push(x);
     let have = L.filter(x => days.includes(iso(x))); if (!have.length || have[0] !== L[0] || have.length < L.length && have[have.length - 1] + 864e5 < Math.min(t1, Date.now())) return null; for (let i = 1; i < have.length; i++) if (have[i] - have[i - 1] !== 864e5) return null;
     const half = Math.min(5, 1.2 + (t1 - t0) / H / 60 + pad), st = coarse ? 3 : 1, C = v => Math.max(0, Math.min(3, Math.floor(v))), a0 = coarse ? 0 : C((la - half - lat0) / d / ts), a1 = coarse ? 0 : C((la + half - lat0) / d / ts), b0 = coarse ? 0 : C((lo - half - lon0) / d / ts), b1 = coarse ? 0 : C((lo + half - lon0) / d / ts), tn = coarse ? 54 : ts + 1, ny = coarse ? 54 : (a1 - a0 + 1) * ts + 1, nx = coarse ? 54 : (b1 - b0 + 1) * ts + 1, nt = have.length * 8, u = new Array(nt * ny * nx).fill(null), v = new Array(nt * ny * nx).fill(null), J = []; have.forEach((x, k) => { for (let a = a0; a <= a1; a++) for (let b = b0; b <= b1; b++) J.push([x, k, a, b]); }); let n = 0, done = 0, bad = false;
@@ -55,7 +57,8 @@ const FEEDS = (() => {
     const fill = async (pts, e) => { if (!['LIMIT', 'OFFLINE'].includes(e.message)) throw e; back = back || gfs(t0, t1, la, lo, 7 + pad).catch(() => { back = null; throw e; }); const f = await back, s = new Set(); pts.forEach(p => f.need(p.lat, p.lon, s)); await f.ensure(s); note('Main wind source not available. Using the NOAA backup.'); res.src = 'Open-Meteo, completed with NOAA GFS 0.5° (backup)'; const r = [0, 0, 0]; return pts.map(p => { const o = { u: [], v: [] }; for (let h = 0; h < nH; h++) { f.at(p.lat, p.lon, W0 + h * H, r); o.u.push(r[2] ? r[0] : null); o.v.push(r[2] ? r[1] : null); } return o; }); };
     const a = day(t0), b = day(t1), load = pts => main(pts).catch(e => fill(pts, e)), main = pts => many(wbase(t0), pts, `&hourly=wind_speed_10m,wind_direction_10m&start_date=${a}&end_date=${b}&wind_speed_unit=ms`, h => pack(h.wind_speed_10m, h.wind_direction_10m, true));
     const F = new SAR.Field(4, 2, Date.parse(a + 'T00:00Z'), 1, load);
-    try { const s = new Set(); F.need(la, lo, s); await F.ensure(s); res.field = F; return res; }
+    /* the wind for the whole area they could have reached is asked for at once, so the drift does not have to stop and wait again and again */
+    try { const s = new Set(), Z = Math.min(1.5, .4 + (t1 - t0) / H * .008 + pad); for (let y = -Z; y <= Z + .01; y += Z / 6) for (let x = -Z; x <= Z + .01; x += Z / 6) F.need(la + y, lo + x, s); await F.ensure(s); res.field = F; return res; }
     catch (e) { note('Main wind source not available. Using the NOAA backup.'); return { field: await gfs(t0, t1, la, lo, 4 + pad), src: 'NOAA GFS 0.5° (backup, through PacIOOS)' }; } }
   /* wave height and direction on a half-degree grid, for the map and the boat time */
   function waves(t0, t1) { const a = day(t0), b = day(t1); return new SAR.Field(2, 2, Date.parse(a + 'T00:00Z'), 1, pts => many('https://marine-api.open-meteo.com/v1/marine', pts, `&hourly=wave_height,wave_direction&start_date=${a}&end_date=${b}&cell_selection=sea`, h => pack(h.wave_height, h.wave_direction, true)).catch(() => pts.map(() => ({ u: [null], v: [null] })))); }
