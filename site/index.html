@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
-<meta name="built" content="30 Dec 2026 09:43">
+<meta name="built" content="30 Dec 2026 13:11">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://ais.openwaters.io https://marine-api.open-meteo.com https://api.open-meteo.com https://archive-api.open-meteo.com https://pae-paha.pacioos.hawaii.edu">
 <meta name="ocean" content="ocean/">
 <meta name="referrer" content="no-referrer">
@@ -109,7 +109,7 @@ footer{padding:0;background:var(--ground);color:#e9e2d3;font-family:Arial,sans-s
 <div class="pane" id="p-case">
  <h2 class="q"><svg class="flag" viewBox="0 0 26 26" role="img" aria-label="Man overboard signal flag"><path d="M1 1h24v24z" fill="#c8281c"/><path d="M1 1v24h24z" fill="#f7c948"/><path d="M1 1h24v24H1z" fill="none" stroke="#252e29"/></svg>Who or what is missing at sea?</h2>
  <p class="mut">Show us the place. Leave anything else you do not know.</p>
- <input type="hidden" id="kind" value="mix"><div class="tiles" id="kinds"></div>
+ <input type="hidden" id="kind" value="mix"><div class="tiles" id="kinds"></div><p class="mut" id="kindt" hidden>For someone who sank at the place you show. If the sea carried them away, choose “Person in the sea”.</p>
  <h3>Where were they last seen?</h3>
  <div class="seg" id="mode"><button type="button" data-v="point" aria-pressed="true">At a place</button><button type="button" data-v="area" aria-pressed="false">In an area</button><button type="button" data-v="route" aria-pressed="false">On a trip</button></div>
  <div id="pt"><button class="b2 wide" type="button" id="here"><svg class="bi" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6-7-11.500a7 7 0 0 1 14 0C19 15 12 21 12 21z"/><circle cx="12" cy="9.500" r="2.500"/></svg><span id="heret">Near where I am now</span></button><label for="pos" class="sub">Or tap the map, or type a village</label><input id="pos" autocomplete="off" placeholder="Village name"></div>
@@ -158,5 +158,5 @@ footer{padding:0;background:var(--ground);color:#e9e2d3;font-family:Arial,sans-s
 <div id="toast" role="status" hidden><span>Cleared.</span><button type="button" id="undo">Undo</button></div>
 <div id="rep" role="dialog" aria-modal="true" aria-label="Sea search report" hidden><div class="rbar"><button class="b2" id="repsend" type="button" hidden>Send</button><button class="b2" id="repdl" type="button">Save PDF</button><button class="b2" id="repcopy" type="button">Copy text</button><button class="b2" id="repx" type="button">Close</button><p id="msg4" role="status"></p></div><article id="report"></article></div>
 <script src="lib/leaflet.js"></script>
-<script src="v-2c226928/engine.js"></script><script src="v-2c226928/road.js"></script><script src="v-2c226928/feeds.js"></script><script src="v-2c226928/ships.js"></script><script src="v-2c226928/app.js"></script>
+<script src="v-3f91ad17/engine.js"></script><script src="v-3f91ad17/road.js"></script><script src="v-3f91ad17/feeds.js"></script><script src="v-3f91ad17/ships.js"></script><script src="v-3f91ad17/app.js"></script>
 </body></html>

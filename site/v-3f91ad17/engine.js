@@ -3,7 +3,7 @@
    Velocities m/s, time in ms UTC, positions in degrees. */
 (function (root, make) { if (typeof module === 'object') module.exports = make(); else root.SAR = make(); })(this, function () {
 'use strict';
-const VERSION = '1.1';
+const VERSION = '1.2';
 const R = 6371000, D2R = Math.PI / 180, NM = 1852, HOUR = 3600e3;
 
 /* [downwind slope %, offset cm/s, sd cm/s,  right slope, offset, sd,  left slope, offset, sd]
@@ -125,7 +125,7 @@ async function simulate(o) {
       for (const p of P) {
         if (p.st === ASHORE || p.st === REEF) continue;
         if (p.st === WAIT) { if (p.t > T + dt * 1000) continue; p.st = AFLOAT; }
-        if (p.st === AFLOAT && T >= p.sinkAt && !p.up) { p.st = SUNK; p.up = T + p.add / (o.sst || 28) * 24 * HOUR; }
+        if (p.st === AFLOAT && T + dt * 1000 >= p.sinkAt && !p.up) { p.st = SUNK; p.up = T + p.add / (o.sst || 28) * 24 * HOUR; }
         if (p.st === SUNK) { if (T >= p.up) { p.st = AFLOAT; p.sinkAt = Infinity; p.ob = OBJ.body; } else continue; }
         p.cu = p.cu * rc + g() * sc; p.cv = p.cv * rc + g() * sc; p.wu = p.wu * rw + g() * sw; p.wv = p.wv * rw + g() * sw;
         cur.at(p.la, p.lo, Tm, a); wind.at(p.la, p.lo, Tm, b); steps++; if (!a[2]) noCur++;
