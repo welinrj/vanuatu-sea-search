@@ -258,6 +258,9 @@ Go back to the surface search = Gobak lo search antap lo solwota
 {0} communities should check their coast = {0} vilej oli mas jekem soa blo olgeta
 1 community should check its coast = 1 vilej i mas jekem soa blo hem
 
+Zoom in = Zum i kam klosap
+Zoom out = Zum i go longwe
+
 # ---- weather and sea table
 no data = i no gat data
 No data = I no gat data
