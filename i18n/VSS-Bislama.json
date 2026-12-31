@@ -1,0 +1,2384 @@
+{
+  "meta": {
+    "project": "Vanuatu Sea Search",
+    "languages": {
+      "en": "English",
+      "bi": "Bislama"
+    },
+    "style": "RJ Welin — conversational Vanuatu Bislama",
+    "entries": 577,
+    "lookup": "messages[group][localKey][language]",
+    "notes": [
+      "English strings are references. Use the existing application as the source of behaviour.",
+      "Match by meaning and context. Optional copy and examples do not add features.",
+      "Use named {placeholders}. Keep phone targets, technical identifiers and coordinates unchanged.",
+      "Draft language pack. Local review of safety wording is recommended."
+    ]
+  },
+  "messages": {
+    "app": {
+      "name": {
+        "en": "Vanuatu Sea Search",
+        "bi": "Vanuatu Sea Search"
+      },
+      "tagline": {
+        "en": "Connecting Land, Sea, and Data.",
+        "bi": "Joenem lan, solwota mo data."
+      },
+      "trial": {
+        "en": "Trial version",
+        "bi": "Yumi sta traem tool ya yet"
+      },
+      "lang": {
+        "en": "Language",
+        "bi": "Lanwis"
+      },
+      "switch": {
+        "en": "Change language",
+        "bi": "Jenisim lanwis"
+      },
+      "home": {
+        "en": "Home",
+        "bi": "Fas pej"
+      },
+      "ask": {
+        "en": "Is someone missing at sea?",
+        "bi": "I gat wan man i lus lo solwota?"
+      },
+      "go": {
+        "en": "Let’s get started",
+        "bi": "Ale, yumi stat"
+      },
+      "start": {
+        "en": "Start a search",
+        "bi": "Stat blo lukaotem"
+      },
+      "new": {
+        "en": "New search",
+        "bi": "Stat wan niufala search"
+      },
+      "continue": {
+        "en": "Continue search",
+        "bi": "Gohed blo lukaotem"
+      },
+      "news": {
+        "en": "I have new information",
+        "bi": "Mi gat sam niufala info"
+      },
+      "sar": {
+        "en": "Search and rescue",
+        "bi": "Search mo Rescue"
+      },
+      "family": {
+        "en": "Family and community",
+        "bi": "Famli mo ol man lo komuniti"
+      },
+      "teams": {
+        "en": "For Police and rescue teams",
+        "bi": "Blo Polis mo ol Rescue Team"
+      },
+      "example": {
+        "en": "Try an example",
+        "bi": "Traem luk wan example"
+      },
+      "how": {
+        "en": "How does this work?",
+        "bi": "Tool ya i wok olsem wanem?"
+      },
+      "about": {
+        "en": "About this tool",
+        "bi": "Smol info abaot tool ya"
+      },
+      "accuracy": {
+        "en": "About this tool and how accurate it is",
+        "bi": "Tool ya i wok olsem wanem, mo ol risal i stret kasem wanem mak?"
+      },
+      "help": {
+        "en": "Help",
+        "bi": "Mi nidim help"
+      },
+      "updateReady": {
+        "en": "A new version of this tool is ready.",
+        "bi": "Niufala version blo tool ya i redi finis."
+      },
+      "updateNow": {
+        "en": "Update now",
+        "bi": "Updatem naoia"
+      },
+      "moreInfo": {
+        "en": "More information",
+        "bi": "Sam moa info"
+      },
+      "settings": {
+        "en": "Settings",
+        "bi": "Settings"
+      },
+      "advanced": {
+        "en": "Advanced",
+        "bi": "Ol narafala option"
+      }
+    },
+    "emergency": {
+      "label": {
+        "en": "Emergency",
+        "bi": "Emergency"
+      },
+      "call": {
+        "en": "Call for help now",
+        "bi": "Ring blo askem help naoia"
+      },
+      "maritime": {
+        "en": "Call Maritime Emergency",
+        "bi": "Ringim Maritime blo askem help"
+      },
+      "police": {
+        "en": "Call Police",
+        "bi": "Ringim Polis"
+      },
+      "vila": {
+        "en": "Call Police Port Vila",
+        "bi": "Ringim Polis lo Vila"
+      },
+      "santo": {
+        "en": "Call Police Santo",
+        "bi": "Ringim Polis lo Santo"
+      },
+      "contacts": {
+        "en": "Emergency contacts",
+        "bi": "Ol namba blo ring lo taem blo emergency"
+      },
+      "report": {
+        "en": "Report an incident",
+        "bi": "Reportem wanem i hapen"
+      },
+      "wait": {
+        "en": "Do not wait",
+        "bi": "No wet"
+      },
+      "villages": {
+        "en": "Contact nearby communities",
+        "bi": "Givim toksave lo ol vilej klosap"
+      },
+      "banner": {
+        "en": "Emergency? Call the Police first.",
+        "bi": "I gat emergency? Ringim Polis fastaem."
+      },
+      "first": {
+        "en": "Call the Police first",
+        "bi": "Ringim Polis fastaem"
+      },
+      "called": {
+        "en": "Have you contacted the Police?",
+        "bi": "Yu ringim Polis finis?"
+      },
+      "yes": {
+        "en": "I have already called",
+        "bi": "Mi ring finis"
+      },
+      "no": {
+        "en": "I haven’t called yet",
+        "bi": "Mi no ring yet"
+      },
+      "maritime114": {
+        "en": "Call Maritime Emergency on 114 immediately.",
+        "bi": "Ringim Maritime lo 114 naoia. No wet."
+      }
+    },
+    "question": {
+      "step": {
+        "en": "Question {step} of {total}",
+        "bi": "Kwestin {step} lo {total}"
+      },
+      "what": {
+        "en": "What happened?",
+        "bi": "Wanem nao i hapen?"
+      },
+      "who": {
+        "en": "Who or what is missing at sea?",
+        "bi": "Hu o wanem nao i lus lo solwota?"
+      },
+      "intro": {
+        "en": "Answer three short questions. The tool does the rest.",
+        "bi": "Anserem 3 smol kwestin ya nomo. Tool ya bae i mekem res."
+      },
+      "unknown": {
+        "en": "If you’re unsure, say so. No need to guess.",
+        "bi": "Sapos yu no sua, talem nomo se yu no sua. No nid blo ges."
+      },
+      "edit": {
+        "en": "Change what is known",
+        "bi": "Jenisim ol info we yumi gat"
+      },
+      "where": {
+        "en": "Where were they last seen?",
+        "bi": "Las taem oli luk hem lo wea?"
+      },
+      "when": {
+        "en": "When were they last seen?",
+        "bi": "Las taem oli luk hem wetaem?"
+      },
+      "leave": {
+        "en": "When did they leave?",
+        "bi": "Hemi aot wetaem?"
+      }
+    },
+    "kind": {
+      "late": {
+        "en": "Boat has not arrived",
+        "bi": "Bot i no kasem ples yet"
+      },
+      "skiff": {
+        "en": "Boat has broken down",
+        "bi": "Bot i brekdaon"
+      },
+      "swamped": {
+        "en": "Boat has capsized or sunk",
+        "bi": "Bot i kapsaed o i draon"
+      },
+      "fish": {
+        "en": "Person missing while fishing",
+        "bi": "Hemi go huk mo i lus"
+      },
+      "dive": {
+        "en": "Person missing while swimming or diving",
+        "bi": "Hemi go swim o daeva mo i lus"
+      },
+      "fell": {
+        "en": "Person fell overboard",
+        "bi": "Hemi foldaon aot lo bot i go lo solwota"
+      },
+      "kayak": {
+        "en": "Canoe or kayak missing",
+        "bi": "Kenu o kayak i lus"
+      },
+      "mix": {
+        "en": "I don’t know what happened",
+        "bi": "Mi no save stret wanem nao i hapen"
+      }
+    },
+    "incident": {
+      "mixed": {
+        "en": "Boat or person, what happened is not known",
+        "bi": "Bot o man i lus. Yumi no save stret wanem i hapen."
+      },
+      "engine": {
+        "en": "Boat engine has stopped",
+        "bi": "Enjin blo bot i stop"
+      },
+      "capsized": {
+        "en": "Boat has capsized",
+        "bi": "Bot i kapsaed"
+      },
+      "sunk": {
+        "en": "Boat has sunk",
+        "bi": "Bot i draon"
+      },
+      "swim": {
+        "en": "Person missing while swimming",
+        "bi": "Hemi go swim mo i lus"
+      },
+      "diving": {
+        "en": "Person missing while diving",
+        "bi": "Hemi go daeva mo i lus"
+      },
+      "sea": {
+        "en": "Person in the sea",
+        "bi": "Hemi sta lo solwota"
+      },
+      "boat": {
+        "en": "Missing boat",
+        "bi": "Bot i lus"
+      },
+      "person": {
+        "en": "Missing person",
+        "bi": "Man i lus"
+      },
+      "unknown": {
+        "en": "I don’t know",
+        "bi": "Mi no save"
+      },
+      "unsure": {
+        "en": "I’m not sure",
+        "bi": "Mi no sua tumas"
+      },
+      "other": {
+        "en": "Something else",
+        "bi": "Wan narafala samting"
+      }
+    },
+    "place": {
+      "point": {
+        "en": "At a place",
+        "bi": "Lo wan ples"
+      },
+      "area": {
+        "en": "In an area",
+        "bi": "Samples lo wan eria"
+      },
+      "route": {
+        "en": "On a trip",
+        "bi": "Lo wan trip"
+      },
+      "here": {
+        "en": "Near where I am now",
+        "bi": "Klosap lo ples we mi sta naoia"
+      },
+      "gps": {
+        "en": "Use my current location",
+        "bi": "Yusum location blo mi naoia"
+      },
+      "me": {
+        "en": "My location",
+        "bi": "Ples we mi sta"
+      },
+      "aim": {
+        "en": "Point your phone to where you saw them",
+        "bi": "Poenem fon blo yu i go lo ples we yu bin luk hem"
+      },
+      "type": {
+        "en": "Type a village name",
+        "bi": "Taepem nem blo vilej"
+      },
+      "name": {
+        "en": "Village name",
+        "bi": "Nem blo vilej"
+      },
+      "find": {
+        "en": "Search for a village",
+        "bi": "Lukaotem wan vilej"
+      },
+      "tap": {
+        "en": "Tap the map",
+        "bi": "Pres lo map"
+      },
+      "choose": {
+        "en": "Type a village, or tap the map",
+        "bi": "Taepem nem blo vilej o pres lo map"
+      },
+      "or": {
+        "en": "Or type a village, or tap the map",
+        "bi": "O taepem nem blo vilej o pres lo map"
+      },
+      "draw": {
+        "en": "Draw the area on the map",
+        "bi": "Makem eria ya lo map"
+      },
+      "left": {
+        "en": "Left from",
+        "bi": "Hemi aot lo"
+      },
+      "startHint": {
+        "en": "Left from (type a village, or tap the map)",
+        "bi": "Hemi aot lo wea? Taepem nem blo vilej o pres lo map."
+      },
+      "going": {
+        "en": "Going to",
+        "bi": "Hemi sta go lo"
+      },
+      "whereFrom": {
+        "en": "Where did they leave from?",
+        "bi": "Hemi aot lo wea?"
+      },
+      "whereTo": {
+        "en": "Where were they going?",
+        "bi": "Hemi spos blo go wea?"
+      },
+      "start": {
+        "en": "Departure point",
+        "bi": "Ples we hemi aot lo hem"
+      },
+      "end": {
+        "en": "Destination",
+        "bi": "Ples we hemi spos blo go lo hem"
+      },
+      "journey": {
+        "en": "Intended journey",
+        "bi": "Rot we hemi plan blo folem"
+      },
+      "last": {
+        "en": "Last known location",
+        "bi": "Las ples we yumi save hemi bin sta lo hem"
+      },
+      "lastArea": {
+        "en": "Last seen area",
+        "bi": "Eria we oli luk hem laswan"
+      },
+      "select": {
+        "en": "Select a location",
+        "bi": "Jusum wan ples"
+      },
+      "change": {
+        "en": "Change location",
+        "bi": "Jenisim location"
+      },
+      "move": {
+        "en": "Move the marker",
+        "bi": "Muvum mak ya"
+      },
+      "moveHint": {
+        "en": "Tap the map to move it.",
+        "bi": "Pres lo map blo muvum mak ya."
+      },
+      "village": {
+        "en": "Village",
+        "bi": "Vilej"
+      },
+      "island": {
+        "en": "Island",
+        "bi": "Aelan"
+      },
+      "province": {
+        "en": "Province",
+        "bi": "Provins"
+      },
+      "council": {
+        "en": "Area Council",
+        "bi": "Area Council"
+      },
+      "community": {
+        "en": "Community",
+        "bi": "Komuniti"
+      },
+      "place": {
+        "en": "Place",
+        "bi": "Ples"
+      },
+      "notShown": {
+        "en": "Place not shown yet",
+        "bi": "Yu no makem ples yet"
+      },
+      "guide": {
+        "en": "Guide me there",
+        "bi": "Soem rot blo go longwe"
+      }
+    },
+    "draw": {
+      "again": {
+        "en": "Draw it again",
+        "bi": "Makem bakegen"
+      },
+      "begin": {
+        "en": "Draw around the area with your finger, or tap its corners.",
+        "bi": "Yusum fingga blo yu blo makem raon lo eria ya, o pres lo ol kona blo hem."
+      },
+      "next": {
+        "en": "Tap the next corner.",
+        "bi": "Pres lo nekis kona."
+      },
+      "done": {
+        "en": "Press Done.",
+        "bi": "Pres lo “Finis”."
+      },
+      "cross": {
+        "en": "The boundary crosses itself. Undo, or drag a corner.",
+        "bi": "Laen ya i krosem hem wan. Pres lo “Tekembak” o pulum wan kona i go lo narafala ples."
+      },
+      "land": {
+        "en": "There is no sea inside this area.",
+        "bi": "I no gat solwota insaed lo eria we yu makem."
+      },
+      "size": {
+        "en": "{area} nm² of sea inside.",
+        "bi": "I gat {area} nm² blo solwota insaed lo eria ya."
+      }
+    },
+    "day": {
+      "now": {
+        "en": "Just now",
+        "bi": "Naoia nomo"
+      },
+      "today": {
+        "en": "Today",
+        "bi": "Tedei"
+      },
+      "yesterday": {
+        "en": "Yesterday",
+        "bi": "Yestedei"
+      },
+      "two": {
+        "en": "Two days ago",
+        "bi": "2 dei i pas"
+      },
+      "three": {
+        "en": "Three days ago",
+        "bi": "3 dei i pas"
+      },
+      "date": {
+        "en": "Choose another date",
+        "bi": "Jusum wan narafala date"
+      },
+      "prev": {
+        "en": "Month before",
+        "bi": "Manis bifo"
+      },
+      "next": {
+        "en": "Next month",
+        "bi": "Nekis manis"
+      }
+    },
+    "time": {
+      "ask": {
+        "en": "What time of day?",
+        "bi": "Araon wanem taem?"
+      },
+      "early": {
+        "en": "Early morning",
+        "bi": "Eli moning"
+      },
+      "am": {
+        "en": "Morning",
+        "bi": "Moning"
+      },
+      "mid": {
+        "en": "Midday",
+        "bi": "Medeldei"
+      },
+      "pm": {
+        "en": "Afternoon",
+        "bi": "Aftanun"
+      },
+      "eve": {
+        "en": "Evening",
+        "bi": "Sapa taem"
+      },
+      "night": {
+        "en": "Night",
+        "bi": "Naet"
+      },
+      "lastNight": {
+        "en": "Last night",
+        "bi": "Lasnaet"
+      },
+      "at": {
+        "en": "Exact time",
+        "bi": "Stret taem"
+      },
+      "any": {
+        "en": "I don’t know",
+        "bi": "Mi no save"
+      },
+      "rough": {
+        "en": "Approximate time",
+        "bi": "Araon wanem taem"
+      },
+      "forgot": {
+        "en": "I don’t remember",
+        "bi": "Mi no tingbaot"
+      },
+      "local": {
+        "en": "Vanuatu time",
+        "bi": "Taem blo Vanuatu"
+      },
+      "input": {
+        "en": "Time, in Vanuatu",
+        "bi": "Taem lo Vanuatu"
+      },
+      "date": {
+        "en": "Date",
+        "bi": "Date"
+      },
+      "time": {
+        "en": "Time",
+        "bi": "Taem"
+      },
+      "hours": {
+        "en": "Hours",
+        "bi": "Awa"
+      },
+      "minutes": {
+        "en": "Minutes",
+        "bi": "Minit"
+      },
+      "days": {
+        "en": "Days",
+        "bi": "Dei"
+      },
+      "since": {
+        "en": "Hours since last seen",
+        "bi": "Hamas awa i pas afta we oli luk hem laswan?"
+      },
+      "after": {
+        "en": "Days after the incident",
+        "bi": "Hamas dei i pas afta lo samting ya?"
+      },
+      "range": {
+        "en": "Between {start} and {end}",
+        "bi": "Bitwin {start} mo {end}"
+      }
+    },
+    "action": {
+      "next": {
+        "en": "Next",
+        "bi": "Gohed"
+      },
+      "back": {
+        "en": "Back",
+        "bi": "Gobak"
+      },
+      "continue": {
+        "en": "Continue",
+        "bi": "Gohed"
+      },
+      "start": {
+        "en": "Start",
+        "bi": "Stat"
+      },
+      "again": {
+        "en": "Start again",
+        "bi": "Stat bakegen"
+      },
+      "reset": {
+        "en": "Clear and start again",
+        "bi": "Klinim mo stat bakegen"
+      },
+      "cancel": {
+        "en": "Cancel",
+        "bi": "Kansel"
+      },
+      "cancelEdit": {
+        "en": "Cancel and keep the map as it was",
+        "bi": "Kansel mo livim map olsem bifo"
+      },
+      "confirm": {
+        "en": "Confirm",
+        "bi": "Yes, stret"
+      },
+      "save": {
+        "en": "Save",
+        "bi": "Sevem"
+      },
+      "edit": {
+        "en": "Edit",
+        "bi": "Jenisim"
+      },
+      "delete": {
+        "en": "Delete",
+        "bi": "Karemaot"
+      },
+      "remove": {
+        "en": "Remove",
+        "bi": "Karemaot"
+      },
+      "add": {
+        "en": "Add",
+        "bi": "Ademap"
+      },
+      "update": {
+        "en": "Update",
+        "bi": "Updatem"
+      },
+      "close": {
+        "en": "Close",
+        "bi": "Klosem"
+      },
+      "open": {
+        "en": "Open",
+        "bi": "Openem"
+      },
+      "done": {
+        "en": "Done",
+        "bi": "Finis"
+      },
+      "undo": {
+        "en": "Undo",
+        "bi": "Tekembak"
+      },
+      "clear": {
+        "en": "Clear",
+        "bi": "Klinim"
+      },
+      "cleared": {
+        "en": "Cleared.",
+        "bi": "Klinim finis."
+      },
+      "yes": {
+        "en": "Yes",
+        "bi": "Yes"
+      },
+      "no": {
+        "en": "No",
+        "bi": "No"
+      },
+      "ok": {
+        "en": "Okay",
+        "bi": "Oraet"
+      },
+      "retry": {
+        "en": "Try again",
+        "bi": "Traem bakegen"
+      },
+      "refresh": {
+        "en": "Refresh",
+        "bi": "Refresh"
+      },
+      "expand": {
+        "en": "Show more",
+        "bi": "Soem moa"
+      },
+      "collapse": {
+        "en": "Show less",
+        "bi": "Soem smol nomo"
+      },
+      "more": {
+        "en": "More",
+        "bi": "Moa"
+      },
+      "run": {
+        "en": "Show where to search",
+        "bi": "Soem ples blo lukaotem hem"
+      },
+      "updateArea": {
+        "en": "Update the search area",
+        "bi": "Updatem search area"
+      },
+      "recalculate": {
+        "en": "Work out the area again",
+        "bi": "Kalkuletem bakegen"
+      },
+      "map": {
+        "en": "Return to map",
+        "bi": "Gobak lo map"
+      },
+      "result": {
+        "en": "View results",
+        "bi": "Luk risal"
+      },
+      "detail": {
+        "en": "See details",
+        "bi": "Luk ol detail"
+      },
+      "info": {
+        "en": "Change information",
+        "bi": "Jenisim info"
+      }
+    },
+    "map": {
+      "title": {
+        "en": "Map",
+        "bi": "Map"
+      },
+      "area": {
+        "en": "Search area",
+        "bi": "Eria blo lukaotem hem"
+      },
+      "estimate": {
+        "en": "Estimated search area",
+        "bi": "Eria we maet hemi sta lo hem"
+      },
+      "first": {
+        "en": "Search here first",
+        "bi": "Lukaotem hem lo eria ya fastaem"
+      },
+      "second": {
+        "en": "Search here next",
+        "bi": "Afta jekem eria ya"
+      },
+      "then2": {
+        "en": "Then here",
+        "bi": "Afta jekem eria ya"
+      },
+      "then3": {
+        "en": "Then here",
+        "bi": "Jekem eria ya tu"
+      },
+      "wider": {
+        "en": "Wider search area",
+        "bi": "Bigfala eria raon lo hem"
+      },
+      "most": {
+        "en": "Most likely location",
+        "bi": "Ples we i gat moa janis se hemi sta lo hem"
+      },
+      "approx": {
+        "en": "Estimated position",
+        "bi": "Ples we maet hemi sta lo hem"
+      },
+      "cur": {
+        "en": "Current estimated position",
+        "bi": "Ples we maet hemi sta lo hem naoia"
+      },
+      "prev": {
+        "en": "Previous estimated position",
+        "bi": "Ples we maet hemi bin sta lo hem"
+      },
+      "next": {
+        "en": "Forecast position",
+        "bi": "Ples we maet hemi go kasem"
+      },
+      "last": {
+        "en": "Last known position",
+        "bi": "Las ples we yumi save hemi bin sta lo hem"
+      },
+      "left": {
+        "en": "Last known: where they left",
+        "bi": "Las ples we yumi save, hemia ples we hemi aot lo hem"
+      },
+      "seen": {
+        "en": "Last seen",
+        "bi": "Las ples we oli luk hem"
+      },
+      "start": {
+        "en": "Start",
+        "bi": "Ples we hemi aot"
+      },
+      "trip": {
+        "en": "Trip",
+        "bi": "Trip"
+      },
+      "current": {
+        "en": "Current estimate",
+        "bi": "Estimet blo naoia"
+      },
+      "previous": {
+        "en": "Previous estimate",
+        "bi": "Estimet blo bifo"
+      },
+      "forecast": {
+        "en": "Forecast",
+        "bi": "Wanem maet i hapen afta"
+      },
+      "past": {
+        "en": "Where they may have been",
+        "bi": "Ples we maet hemi bin sta lo hem"
+      },
+      "later": {
+        "en": "Where they may be later",
+        "bi": "Ples we maet hemi go kasem afta"
+      },
+      "distance": {
+        "en": "Distance",
+        "bi": "Hamas longwe"
+      },
+      "direction": {
+        "en": "Direction",
+        "bi": "Wij saed"
+      },
+      "offshore": {
+        "en": "Distance from shore",
+        "bi": "Hamas longwe lo soa"
+      },
+      "villages": {
+        "en": "Nearby villages",
+        "bi": "Ol vilej klosap"
+      },
+      "islands": {
+        "en": "Nearby islands",
+        "bi": "Ol aelan klosap"
+      },
+      "notify": {
+        "en": "Communities to notify",
+        "bi": "Ol vilej we yumi mas givim toksave lo olgeta"
+      },
+      "notified": {
+        "en": "Communities already notified",
+        "bi": "Ol vilej we oli kasem toksave finis"
+      },
+      "alert": {
+        "en": "Community on alert",
+        "bi": "Vilej we i nidim toksave"
+      },
+      "alerts": {
+        "en": "Communities on alert",
+        "bi": "Ol vilej we oli nidim toksave"
+      },
+      "reefs": {
+        "en": "Reefs to check",
+        "bi": "Ol rif blo jekem"
+      },
+      "why": {
+        "en": "Why search here?",
+        "bi": "From wanem yumi mas lukaotem hem lo ples ya?"
+      },
+      "return": {
+        "en": "Back to search area",
+        "bi": "Gobak lo search area"
+      },
+      "showNow": {
+        "en": "Show current estimate",
+        "bi": "Soem wea maet hemi sta naoia"
+      },
+      "updated": {
+        "en": "Last updated",
+        "bi": "Las update"
+      },
+      "coords": {
+        "en": "Coordinates",
+        "bi": "GPS coordinates"
+      },
+      "found": {
+        "en": "What we found",
+        "bi": "Wanem yumi faenemaot"
+      },
+      "looked": {
+        "en": "What we looked up for you",
+        "bi": "Sam info we yumi jekem blo yu"
+      },
+      "know": {
+        "en": "What you need to know",
+        "bi": "Wanem yu nid blo save"
+      },
+      "nextStep": {
+        "en": "What to do next",
+        "bi": "Wanem blo mekem nekis"
+      },
+      "legend": {
+        "en": "Legend",
+        "bi": "Mining blo ol mak lo map"
+      },
+      "zoomIn": {
+        "en": "Zoom in",
+        "bi": "Zum i kam klosap"
+      },
+      "zoomOut": {
+        "en": "Zoom out",
+        "bi": "Zum i go longwe"
+      }
+    },
+    "priority": {
+      "one": {
+        "en": "Priority 1",
+        "bi": "1. Jekem eria ya fastaem"
+      },
+      "two": {
+        "en": "Priority 2",
+        "bi": "2. Afta jekem eria ya"
+      },
+      "three": {
+        "en": "Priority 3",
+        "bi": "3. Jekem eria ya tu"
+      },
+      "veryHigh": {
+        "en": "Very high likelihood",
+        "bi": "I gat bigfala janis tumas"
+      },
+      "high": {
+        "en": "High likelihood",
+        "bi": "I gat bigfala janis"
+      },
+      "chance": {
+        "en": "High chance",
+        "bi": "Bigfala janis"
+      },
+      "mid": {
+        "en": "Moderate likelihood",
+        "bi": "I gat sam janis"
+      },
+      "low": {
+        "en": "Low likelihood",
+        "bi": "I gat smol janis"
+      },
+      "possible": {
+        "en": "Possible",
+        "bi": "Maet"
+      },
+      "likely": {
+        "en": "Likely",
+        "bi": "I gat janis"
+      },
+      "most": {
+        "en": "Most likely",
+        "bi": "I gat moa janis"
+      },
+      "confirmed": {
+        "en": "Confirmed location",
+        "bi": "Ples we oli konfemem finis"
+      },
+      "unconfirmed": {
+        "en": "Unconfirmed location",
+        "bi": "Ples we oli no konfemem yet"
+      },
+      "searched": {
+        "en": "Already searched",
+        "bi": "Oli jekem finis"
+      },
+      "pending": {
+        "en": "Not yet searched",
+        "bi": "Oli no jekem yet"
+      },
+      "drift": {
+        "en": "Possible drift direction",
+        "bi": "Wij saed nao solwota maet i karem hem go"
+      }
+    },
+    "water": {
+      "layers": {
+        "en": "Map layers",
+        "bi": "Ol samting blo soem lo map"
+      },
+      "layerHelp": {
+        "en": "Sea and weather on the map",
+        "bi": "Solwota mo weta lo map"
+      },
+      "sea": {
+        "en": "Sea",
+        "bi": "Solwota"
+      },
+      "current": {
+        "en": "Current",
+        "bi": "Karen blo solwota"
+      },
+      "currents": {
+        "en": "Ocean currents",
+        "bi": "Karen blo solwota"
+      },
+      "direction": {
+        "en": "Current direction",
+        "bi": "Wij saed solwota i ron go"
+      },
+      "speed": {
+        "en": "Current speed",
+        "bi": "Hamas kwik solwota i ron"
+      },
+      "tide": {
+        "en": "Tide",
+        "bi": "Taed"
+      },
+      "high": {
+        "en": "High tide",
+        "bi": "Solwota i fulap"
+      },
+      "low": {
+        "en": "Low tide",
+        "bi": "Solwota i drae"
+      },
+      "rising": {
+        "en": "Rising tide",
+        "bi": "Solwota i sta kam antap"
+      },
+      "falling": {
+        "en": "Falling tide",
+        "bi": "Solwota i sta godaon"
+      },
+      "slack": {
+        "en": "Tide not running",
+        "bi": "Taed i no sta ron"
+      },
+      "wind": {
+        "en": "Wind",
+        "bi": "Win"
+      },
+      "windTo": {
+        "en": "Wind blowing towards {direction}",
+        "bi": "Win i blu i go lo {direction}"
+      },
+      "windFrom": {
+        "en": "Wind from {direction}",
+        "bi": "Win i kam lo {direction}"
+      },
+      "windDirection": {
+        "en": "Wind direction",
+        "bi": "Daereksen blo win"
+      },
+      "windSpeed": {
+        "en": "Wind speed",
+        "bi": "Spid blo win"
+      },
+      "strong": {
+        "en": "Strong wind",
+        "bi": "Strong win"
+      },
+      "gusts": {
+        "en": "Wind gusts",
+        "bi": "Win we i strong wanwan taem"
+      },
+      "waves": {
+        "en": "Waves",
+        "bi": "Ol wev"
+      },
+      "height": {
+        "en": "Wave height",
+        "bi": "Haet blo ol wev"
+      },
+      "swell": {
+        "en": "Swell",
+        "bi": "Swel"
+      },
+      "depth": {
+        "en": "Depth",
+        "bi": "Hamas dip"
+      },
+      "deep": {
+        "en": "Water depth",
+        "bi": "Hamas dip solwota"
+      },
+      "temperature": {
+        "en": "Sea temperature",
+        "bi": "Temperature blo solwota"
+      },
+      "rain": {
+        "en": "Rain",
+        "bi": "Ren"
+      },
+      "heavy": {
+        "en": "Heavy rain",
+        "bi": "Hevi ren"
+      },
+      "visibility": {
+        "en": "Visibility",
+        "bi": "Hamas longwe yu save lukluk"
+      },
+      "weather": {
+        "en": "Weather",
+        "bi": "Weta"
+      },
+      "forecast": {
+        "en": "Weather forecast",
+        "bi": "Weta forecast"
+      },
+      "state": {
+        "en": "Sea conditions",
+        "bi": "Solwota i olsem wanem"
+      },
+      "calm": {
+        "en": "Calm sea",
+        "bi": "Solwota i kwaet"
+      },
+      "rough": {
+        "en": "Rough sea",
+        "bi": "Solwota i raf"
+      },
+      "veryRough": {
+        "en": "Very rough sea",
+        "bi": "Solwota i raf tumas"
+      },
+      "drift": {
+        "en": "Drift",
+        "bi": "Hao win mo solwota i karem hem go"
+      },
+      "driftDirection": {
+        "en": "Drift direction",
+        "bi": "Wij saed win mo solwota i karem hem go"
+      },
+      "light": {
+        "en": "Light",
+        "bi": "Laet blo dei"
+      },
+      "sunrise": {
+        "en": "Sunrise",
+        "bi": "Taem san i kamaot"
+      },
+      "sunset": {
+        "en": "Sunset",
+        "bi": "Taem san i godaon"
+      },
+      "daylight": {
+        "en": "Daylight remaining",
+        "bi": "Hamas taem i sta yet bifo ples i tudak"
+      },
+      "reef": {
+        "en": "Reef",
+        "bi": "Rif"
+      },
+      "coast": {
+        "en": "Coastline",
+        "bi": "Saed blo soa"
+      },
+      "routes": {
+        "en": "Shipping routes",
+        "bi": "Ol rot blo sip"
+      },
+      "showRoutes": {
+        "en": "Show shipping routes",
+        "bi": "Soem ol rot blo sip"
+      },
+      "ships": {
+        "en": "Ships",
+        "bi": "Ol sip"
+      },
+      "nearby": {
+        "en": "Nearby ships",
+        "bi": "Ol sip we oli sta klosap"
+      },
+      "help": {
+        "en": "Ships that may be able to help",
+        "bi": "Ol sip we maet oli save help"
+      },
+      "signal": {
+        "en": "No ship signals received",
+        "bi": "Yumi no kasem signal blo eni sip"
+      },
+      "none": {
+        "en": "No ships are being heard now.",
+        "bi": "Yumi no kasem signal blo eni sip naoia."
+      },
+      "still": {
+        "en": "Ships may still be there.",
+        "bi": "Maet i gat sip i sta lo eria ya yet."
+      },
+      "key": {
+        "en": "What the ship symbols mean",
+        "bi": "Mining blo ol mak blo sip"
+      }
+    },
+    "compass": {
+      "n": {
+        "en": "North",
+        "bi": "Not"
+      },
+      "s": {
+        "en": "South",
+        "bi": "Saot"
+      },
+      "e": {
+        "en": "East",
+        "bi": "Is"
+      },
+      "w": {
+        "en": "West",
+        "bi": "Wes"
+      },
+      "ne": {
+        "en": "North-East",
+        "bi": "Not Is"
+      },
+      "nw": {
+        "en": "North-West",
+        "bi": "Not Wes"
+      },
+      "se": {
+        "en": "South-East",
+        "bi": "Saot Is"
+      },
+      "sw": {
+        "en": "South-West",
+        "bi": "Saot Wes"
+      },
+      "towards": {
+        "en": "Towards",
+        "bi": "I go lo saed blo"
+      },
+      "away": {
+        "en": "Away from",
+        "bi": "I go longwe lo"
+      },
+      "near": {
+        "en": "Near",
+        "bi": "Klosap lo"
+      },
+      "far": {
+        "en": "Far",
+        "bi": "Longwe"
+      },
+      "between": {
+        "en": "Between",
+        "bi": "Bitwin"
+      },
+      "offshore": {
+        "en": "Offshore",
+        "bi": "Aotsaed lo solwota"
+      },
+      "along": {
+        "en": "Along the coast",
+        "bi": "Folem soa"
+      },
+      "inland": {
+        "en": "Inland",
+        "bi": "Insaed lo lan"
+      },
+      "land": {
+        "en": "Towards land",
+        "bi": "I kam lo saed blo lan"
+      },
+      "open": {
+        "en": "Towards open sea",
+        "bi": "I go aotsaed lo open solwota"
+      }
+    },
+    "timeline": {
+      "play": {
+        "en": "Play",
+        "bi": "Plei"
+      },
+      "pause": {
+        "en": "Pause",
+        "bi": "Stop smol"
+      },
+      "stop": {
+        "en": "Stop",
+        "bi": "Stop"
+      },
+      "replay": {
+        "en": "Replay",
+        "bi": "Plei bakegen"
+      },
+      "label": {
+        "en": "Timeline",
+        "bi": "Taem"
+      },
+      "previous": {
+        "en": "Previous hour",
+        "bi": "Awa bifo"
+      },
+      "next": {
+        "en": "Next hour",
+        "bi": "Nekis awa"
+      },
+      "now": {
+        "en": "Go back to now",
+        "bi": "Gobak lo naoia"
+      },
+      "otherDay": {
+        "en": "Show another day",
+        "bi": "Soem wan narafala dei"
+      },
+      "day": {
+        "en": "Show the search area on another day",
+        "bi": "Soem search area blo wan narafala dei"
+      },
+      "before": {
+        "en": "Before",
+        "bi": "Bifo"
+      },
+      "after": {
+        "en": "After",
+        "bi": "Afta"
+      },
+      "present": {
+        "en": "Now",
+        "bi": "Naoia"
+      },
+      "nextHours": {
+        "en": "Next {hours} hours",
+        "bi": "Nekis {hours} awa"
+      },
+      "movement": {
+        "en": "Show how they may have drifted",
+        "bi": "Soem hao nao solwota maet i karem hem go"
+      }
+    },
+    "update": {
+      "ask": {
+        "en": "New information?",
+        "bi": "I gat eni niufala info?"
+      },
+      "place": {
+        "en": "Edit the last known place",
+        "bi": "Jenisim las ples we yumi save hemi bin sta lo hem"
+      },
+      "time": {
+        "en": "Change the time",
+        "bi": "Jenisim taem"
+      },
+      "seen": {
+        "en": "Add a sighting",
+        "bi": "Reportem se maet wan man i luk hem"
+      },
+      "found": {
+        "en": "Record an item found",
+        "bi": "Rekodem samting we oli faenem"
+      },
+      "route": {
+        "en": "Update the intended journey",
+        "bi": "Jenisim rot we hemi spos blo folem"
+      },
+      "witness": {
+        "en": "Someone has seen them",
+        "bi": "I gat wan man i luk hem"
+      },
+      "item": {
+        "en": "Something was found",
+        "bi": "Oli faenem wan samting"
+      },
+      "what": {
+        "en": "What was found?",
+        "bi": "Oli faenem wanem?"
+      },
+      "where": {
+        "en": "Where was it found?",
+        "bi": "Oli faenem lo wea?"
+      },
+      "when": {
+        "en": "When was it found?",
+        "bi": "Oli faenem wetaem?"
+      },
+      "seenAt": {
+        "en": "Where and when were they seen?",
+        "bi": "Oli luk hem lo wea mo wetaem?"
+      },
+      "foundAt": {
+        "en": "What was found, and where?",
+        "bi": "Oli faenem wanem mo lo wea?"
+      },
+      "seenTime": {
+        "en": "Time they were seen, in Vanuatu",
+        "bi": "Taem we oli luk hem, folem taem blo Vanuatu"
+      },
+      "foundTime": {
+        "en": "Time it was found, in Vanuatu",
+        "bi": "Taem we oli faenem, folem taem blo Vanuatu"
+      },
+      "sure": {
+        "en": "How sure are you?",
+        "bi": "Yu sua olsem wanem?"
+      },
+      "howSure": {
+        "en": "How sure?",
+        "bi": "Sua olsem wanem?"
+      },
+      "areThey": {
+        "en": "How sure are they?",
+        "bi": "Oli sua olsem wanem?"
+      },
+      "isThem": {
+        "en": "Are you sure it was them?",
+        "bi": "Yu sua se hem stret ya?"
+      },
+      "from": {
+        "en": "Is it from this boat or person?",
+        "bi": "Samting ya i blo bot o man ya?"
+      },
+      "sureThem": {
+        "en": "Sure it was them",
+        "bi": "Mi sua se hem stret ya"
+      },
+      "confirmed": {
+        "en": "Confirmed",
+        "bi": "Oli konfemem finis"
+      },
+      "probably": {
+        "en": "Probably",
+        "bi": "Ating hem ya"
+      },
+      "unsure": {
+        "en": "Not sure",
+        "bi": "Mi no sua tumas"
+      },
+      "unconfirmed": {
+        "en": "Not confirmed",
+        "bi": "Oli no konfemem yet"
+      },
+      "doing": {
+        "en": "What were they doing?",
+        "bi": "Hemi bin sta mekem wanem?"
+      },
+      "moving": {
+        "en": "Still on the way",
+        "bi": "Hemi sta go yet"
+      },
+      "destination": {
+        "en": "Still going to {place}",
+        "bi": "Hemi sta go lo {place} yet"
+      },
+      "stopped": {
+        "en": "Drifting or stopped",
+        "bi": "Solwota i karem hem go o hemi stop"
+      },
+      "addSeen": {
+        "en": "Add this sighting",
+        "bi": "Ademap info ya"
+      },
+      "addFound": {
+        "en": "Add this item",
+        "bi": "Ademap samting ya"
+      },
+      "possible": {
+        "en": "Possible sighting",
+        "bi": "Maet wan man i luk hem"
+      },
+      "recordedSeen": {
+        "en": "Added. The area now allows for this possible sighting.",
+        "bi": "Ademap finis. Yumi yusum info ya tu blo kalkuletem search area."
+      },
+      "recordedItem": {
+        "en": "Added. The area now allows for this item.",
+        "bi": "Ademap finis. Yumi yusum info blo samting ya tu blo kalkuletem search area."
+      }
+    },
+    "item": {
+      "lifejacket": {
+        "en": "Life jacket",
+        "bi": "Laef jaket"
+      },
+      "fuel": {
+        "en": "Fuel container",
+        "bi": "Bidon blo bensin"
+      },
+      "part": {
+        "en": "Part of the boat",
+        "bi": "Pis blo bot"
+      },
+      "empty": {
+        "en": "Empty boat or canoe",
+        "bi": "Bot o kenu nomo, i no gat man lo hem"
+      },
+      "boat": {
+        "en": "Empty boat",
+        "bi": "Bot nomo, i no gat man lo hem"
+      },
+      "canoe": {
+        "en": "Empty canoe",
+        "bi": "Kenu nomo, i no gat man lo hem"
+      },
+      "clothing": {
+        "en": "Clothing",
+        "bi": "Ol klos"
+      },
+      "gear": {
+        "en": "Fishing gear",
+        "bi": "Ol samting blo huk"
+      },
+      "paddle": {
+        "en": "Paddle",
+        "bi": "Pare blo kenu"
+      },
+      "debris": {
+        "en": "Floating debris",
+        "bi": "Ol pis samting we oli sta flot"
+      },
+      "phone": {
+        "en": "Mobile phone",
+        "bi": "Fon"
+      },
+      "water": {
+        "en": "Water container",
+        "bi": "Bidon blo wota"
+      },
+      "cooler": {
+        "en": "Cooler box",
+        "bi": "Eskie"
+      },
+      "rope": {
+        "en": "Rope",
+        "bi": "Rop"
+      },
+      "line": {
+        "en": "Fishing line",
+        "bi": "Laen blo huk"
+      },
+      "other": {
+        "en": "Something else",
+        "bi": "Wan narafala samting"
+      }
+    },
+    "share": {
+      "button": {
+        "en": "Share",
+        "bi": "Share"
+      },
+      "map": {
+        "en": "Share this map",
+        "bi": "Sharem map ya"
+      },
+      "sms": {
+        "en": "Send SMS",
+        "bi": "Sendem SMS"
+      },
+      "text": {
+        "en": "Send this as a text message",
+        "bi": "Sendem olsem SMS"
+      },
+      "place": {
+        "en": "Send this place as a text message",
+        "bi": "Sendem location ya lo SMS"
+      },
+      "wa": {
+        "en": "WhatsApp",
+        "bi": "WhatsApp"
+      },
+      "whatsapp": {
+        "en": "Share via WhatsApp",
+        "bi": "Sharem lo WhatsApp"
+      },
+      "other": {
+        "en": "Messenger or other apps",
+        "bi": "Messenger o ol narafala app"
+      },
+      "picture": {
+        "en": "Save map picture",
+        "bi": "Sevem pikja blo map"
+      },
+      "info": {
+        "en": "Copy information",
+        "bi": "Kopiem info"
+      },
+      "copy": {
+        "en": "Copy text",
+        "bi": "Kopiem text"
+      },
+      "link": {
+        "en": "Copy link",
+        "bi": "Kopiem link"
+      },
+      "make": {
+        "en": "Make a report",
+        "bi": "Mekem wan report"
+      },
+      "report": {
+        "en": "Search report",
+        "bi": "Report blo search"
+      },
+      "title": {
+        "en": "Sea search report",
+        "bi": "Report blo search lo solwota"
+      },
+      "full": {
+        "en": "Detailed rescue report",
+        "bi": "Ful report blo ol Rescue Team"
+      },
+      "download": {
+        "en": "Download report",
+        "bi": "Downloadem report"
+      },
+      "pdf": {
+        "en": "Save PDF",
+        "bi": "Sevem PDF"
+      },
+      "print": {
+        "en": "Print report",
+        "bi": "Printim report"
+      },
+      "send": {
+        "en": "Send",
+        "bi": "Sendem"
+      },
+      "copied": {
+        "en": "Information copied",
+        "bi": "Kopiem finis"
+      },
+      "saved": {
+        "en": "Report saved",
+        "bi": "Sevem report finis"
+      },
+      "family": {
+        "en": "Share with family",
+        "bi": "Sharem lo famli"
+      },
+      "police": {
+        "en": "Share with Police",
+        "bi": "Sharem lo Polis"
+      },
+      "fishers": {
+        "en": "Share with fishermen",
+        "bi": "Sharem lo ol fisherman"
+      },
+      "missing": {
+        "en": "MISSING AT SEA",
+        "bi": "LUS LO SOLWOTA"
+      },
+      "example": {
+        "en": "EXAMPLE ONLY",
+        "bi": "EXAMPLE NOMO"
+      },
+      "received": {
+        "en": "This map was shared with you.",
+        "bi": "Wan man i sharem map ya wetem yu."
+      },
+      "coast": {
+        "en": "Please check the coast at {places}.",
+        "bi": "Plis jekem saed blo soa lo {places}."
+      },
+      "smsOffline": {
+        "en": "No internet? Send this as a text message",
+        "bi": "No gat internet? Sendem olsem SMS nomo."
+      }
+    },
+    "team": {
+      "name": {
+        "en": "Rescue team",
+        "bi": "Rescue Team"
+      },
+      "work": {
+        "en": "Rescue operations",
+        "bi": "Wok blo Search mo Rescue"
+      },
+      "planning": {
+        "en": "Search planning",
+        "bi": "Plan blo search"
+      },
+      "boats": {
+        "en": "Plan the search boats",
+        "bi": "Mekem plan blo ol bot blo search"
+      },
+      "time": {
+        "en": "Boxes are for the time on the slider.",
+        "bi": "Ol bokis ya oli folem taem we yu jusum lo slider."
+      },
+      "add": {
+        "en": "Add a boat",
+        "bi": "Ademap wan bot"
+      },
+      "boat": {
+        "en": "Boat name",
+        "bi": "Nem blo bot"
+      },
+      "speed": {
+        "en": "Boat speed",
+        "bi": "Spid blo bot"
+      },
+      "searchSpeed": {
+        "en": "Search speed",
+        "bi": "Spid blo bot taem i sta search"
+      },
+      "knots": {
+        "en": "Search speed (knots)",
+        "bi": "Spid blo bot taem i sta search (knots)"
+      },
+      "hours": {
+        "en": "Hours searching",
+        "bi": "Hamas awa blo search"
+      },
+      "lookout": {
+        "en": "Lookout height above water",
+        "bi": "Haet blo ae blo man we i sta lukaot, stat lo solwota"
+      },
+      "vis": {
+        "en": "Visibility on scene",
+        "bi": "Hamas longwe oli save lukluk lo eria ya"
+      },
+      "weather": {
+        "en": "From the weather data",
+        "bi": "Folem ol data blo weta"
+      },
+      "vis1": {
+        "en": "1 nm, heavy rain",
+        "bi": "1 nm, hevi ren"
+      },
+      "vis3": {
+        "en": "3 nm, rain or haze",
+        "bi": "3 nm, ren o ples i no klia gud"
+      },
+      "vis11": {
+        "en": "11 nm, good",
+        "bi": "11 nm, ples i klia gud"
+      },
+      "vis13": {
+        "en": "Over 13 nm, very good",
+        "bi": "Moa lo 13 nm, ples i klia gud tumas"
+      },
+      "grid": {
+        "en": "Search grid",
+        "bi": "Search grid"
+      },
+      "sector": {
+        "en": "Search sector",
+        "bi": "Eria blo wanwan tim"
+      },
+      "route": {
+        "en": "Search route",
+        "bi": "Rot blo folem taem oli search"
+      },
+      "coverage": {
+        "en": "Search coverage",
+        "bi": "Eria we oli kavremap finis"
+      },
+      "negative": {
+        "en": "Searched, not found",
+        "bi": "Oli jekem finis be oli no faenem"
+      },
+      "under": {
+        "en": "Search under water",
+        "bi": "Lukaotem aninit lo solwota"
+      },
+      "underRule": {
+        "en": "Only if the Police or divers believe the person went down where they were last seen.",
+        "bi": "Yusum nomo sapos Polis o ol daeva oli ting se hemi go aninit lo solwota stret lo ples we oli luk hem laswan."
+      },
+      "underShow": {
+        "en": "Show the search under water",
+        "bi": "Soem eria blo lukaotem aninit lo solwota"
+      },
+      "gpx": {
+        "en": "Tracks for GPS (GPX)",
+        "bi": "Ol trak blo GPS (GPX)"
+      },
+      "geo": {
+        "en": "Map file (GeoJSON)",
+        "bi": "Map fael (GeoJSON)"
+      },
+      "done": {
+        "en": "Search completed",
+        "bi": "Search i finis"
+      },
+      "progress": {
+        "en": "Search in progress",
+        "bi": "Search i sta gohed"
+      },
+      "paused": {
+        "en": "Search suspended",
+        "bi": "Oli stopem search blong smoltaem"
+      },
+      "numBoats": {
+        "en": "Number of boats",
+        "bi": "Hamas bot"
+      },
+      "numPeople": {
+        "en": "Number of people missing",
+        "bi": "Hamas man i lus"
+      },
+      "available": {
+        "en": "Time available",
+        "bi": "Hamas taem i sta yet"
+      },
+      "chanceIn": {
+        "en": "Chance they are in this box",
+        "bi": "Janis se hemi sta insaed lo bokis ya"
+      },
+      "chanceSee": {
+        "en": "Chance of seeing them if they are there",
+        "bi": "Janis blo luk hem sapos hemi sta insaed lo bokis ya"
+      },
+      "chanceFind": {
+        "en": "Chance of finding them",
+        "bi": "Janis blo faenem hem lo search blo bot ya lo bokis ya"
+      }
+    },
+    "report": {
+      "incident": {
+        "en": "Incident",
+        "bi": "Wanem i hapen"
+      },
+      "object": {
+        "en": "Looking for",
+        "bi": "Hu o wanem yumi sta lukaotem"
+      },
+      "place": {
+        "en": "Last seen at",
+        "bi": "Las ples we oli luk hem"
+      },
+      "lastTime": {
+        "en": "Time last seen",
+        "bi": "Las taem we oli luk hem"
+      },
+      "location": {
+        "en": "Where to look",
+        "bi": "Ples blo lukaotem hem"
+      },
+      "why": {
+        "en": "Why the search area is here",
+        "bi": "From wanem yumi lukaotem hem lo eria ya"
+      },
+      "sea": {
+        "en": "Sea and weather at {time}",
+        "bi": "Solwota mo weta lo {time}"
+      },
+      "hours": {
+        "en": "The next hours",
+        "bi": "Ol nekis awa"
+      },
+      "boxes": {
+        "en": "Suggested search boxes",
+        "bi": "Ol bokis we tool ya i soem blo ol tim oli jekem"
+      },
+      "notes": {
+        "en": "Searches and finds recorded",
+        "bi": "Ol search mo ol samting we oli rekodem finis"
+      },
+      "contacts": {
+        "en": "Contacts",
+        "bi": "Ol kontak"
+      },
+      "limits": {
+        "en": "Limits",
+        "bi": "Ol limit blo tool ya"
+      },
+      "sources": {
+        "en": "Data",
+        "bi": "Data"
+      },
+      "accuracy": {
+        "en": "How accurate is it?",
+        "bi": "Risal ya i stret kasem wanem mak?"
+      },
+      "question": {
+        "en": "What it assumes when you do not know",
+        "bi": "Sapos yu no save, wanem nao tool ya i tekem se maet i tru?"
+      },
+      "rely": {
+        "en": "Before relying on it",
+        "bi": "Bifo yu dipen lo map ya"
+      },
+      "rescue": {
+        "en": "Rescue contacts",
+        "bi": "Ol kontak blo askem help"
+      }
+    },
+    "status": {
+      "loading": {
+        "en": "Loading",
+        "bi": "Wet smol…"
+      },
+      "wait": {
+        "en": "Please wait",
+        "bi": "Plis wet smol"
+      },
+      "calculating": {
+        "en": "Calculating search area",
+        "bi": "Yumi sta kalkuletem eria blo search…"
+      },
+      "working": {
+        "en": "Working out where they may be",
+        "bi": "Yumi sta traem faenemaot wea nao maet hemi sta…"
+      },
+      "progress": {
+        "en": "Working out where they may be: {percent}%",
+        "bi": "Yumi sta traem faenemaot wea nao maet hemi sta… {percent}%"
+      },
+      "weather": {
+        "en": "Getting weather information",
+        "bi": "Yumi sta tekem ol info blo weta…"
+      },
+      "noNet": {
+        "en": "No internet connection",
+        "bi": "I no gat internet"
+      },
+      "weak": {
+        "en": "Weak internet connection",
+        "bi": "Internet i slo tumas"
+      },
+      "offline": {
+        "en": "Working offline",
+        "bi": "Tool ya i sta wok offline"
+      },
+      "saved": {
+        "en": "Using saved information",
+        "bi": "Yumi sta yusum ol info we yumi sevem finis"
+      },
+      "missing": {
+        "en": "Information unavailable",
+        "bi": "Yumi no gat info ya"
+      },
+      "unknownPlace": {
+        "en": "Location not found",
+        "bi": "Yumi no faenem ples ya"
+      },
+      "noVillage": {
+        "en": "Village not found",
+        "bi": "Yumi no faenem vilej ya"
+      },
+      "choose": {
+        "en": "Choose the village from the list.",
+        "bi": "Jusum vilej lo list ya."
+      },
+      "pick": {
+        "en": "Type a village and choose it, or tap the map.",
+        "bi": "Taepem nem blo vilej mo jusum lo list, o pres lo map."
+      },
+      "draw": {
+        "en": "Draw the area on the map first.",
+        "bi": "Makem eria lo map fastaem."
+      },
+      "route": {
+        "en": "Show where they left from and where they were going.",
+        "bi": "Soem wea hemi aot mo wea hemi spos blo go."
+      },
+      "allow": {
+        "en": "Allow location access",
+        "bi": "Letem tool ya i yusum location blo yu"
+      },
+      "deny": {
+        "en": "Location access denied",
+        "bi": "Fon blo yu i no letem tool ya i tekem location"
+      },
+      "time": {
+        "en": "Enter a valid time",
+        "bi": "Putum stret taem"
+      },
+      "exact": {
+        "en": "Enter the time, or choose “I don’t know”.",
+        "bi": "Putum taem o jusum “Mi no save”."
+      },
+      "date": {
+        "en": "Choose a date",
+        "bi": "Jusum wan date"
+      },
+      "lastDay": {
+        "en": "Choose the date they were last seen.",
+        "bi": "Jusum dei we oli luk hem laswan."
+      },
+      "future": {
+        "en": "That time has not come yet. Choose another time.",
+        "bi": "Taem ya i no kam yet. Jusum wan narafala taem."
+      },
+      "dayTime": {
+        "en": "Enter the day and the time.",
+        "bi": "Putum dei mo taem."
+      },
+      "before": {
+        "en": "That is before they were last seen. If the first report was wrong, use “Edit the last known place” or “Change the time”.",
+        "bi": "Taem ya i bifo lo las taem we oli luk hem. Sapos fas report i rong, pres lo “Jenisim las ples we yumi save hemi bin sta lo hem” o “Jenisim taem”."
+      },
+      "error": {
+        "en": "Something went wrong",
+        "bi": "I gat wan problem"
+      },
+      "empty": {
+        "en": "No results found",
+        "bi": "Yumi no faenem eni risal"
+      },
+      "online": {
+        "en": "Connection restored",
+        "bi": "Internet i kambak finis"
+      },
+      "updated": {
+        "en": "Search updated",
+        "bi": "Search i update finis"
+      },
+      "noData": {
+        "en": "Sea data was missing for part of the drift, so treat this with care.",
+        "bi": "Yumi no gat data blo solwota blo ful taem we win mo solwota i karem hem go. Plis tekem kea taem yu yusum estimet ya."
+      }
+    },
+    "a11y": {
+      "buoy": {
+        "en": "Lifebuoy on the sea",
+        "bi": "Ring blo sevem man i flot lo solwota"
+      },
+      "flag": {
+        "en": "Man overboard signal flag",
+        "bi": "Flag blo givim signal se wan man i foldaon aot lo bot"
+      }
+    },
+    "dynamic": {
+      "distance": {
+        "en": "About {distance} km from {village}",
+        "bi": "Araon {distance} km longwe lo {village}"
+      },
+      "route": {
+        "en": "Between {start} and {destination}",
+        "bi": "Bitwin {start} mo {destination}"
+      },
+      "hoursAgo": {
+        "en": "{hours} hours ago",
+        "bi": "{hours} awa i pas"
+      },
+      "daysAgo": {
+        "en": "{days} days ago",
+        "bi": "{days} dei i pas"
+      },
+      "updated": {
+        "en": "Last updated at {time}",
+        "bi": "Las update lo {time}"
+      },
+      "speed": {
+        "en": "Wind speed is {speed} km/h",
+        "bi": "Win i blu lo {speed} km/h"
+      },
+      "waves": {
+        "en": "Waves are about {height} m high",
+        "bi": "Haet blo ol wev i araon {height} m"
+      },
+      "sunset": {
+        "en": "Sunset is at {time}",
+        "bi": "San bae i godaon lo {time}"
+      },
+      "drift": {
+        "en": "They may have drifted towards {island}",
+        "bi": "Maet solwota i karem hem go lo saed blo {island}"
+      },
+      "daylight": {
+        "en": "{hours} hours of daylight remaining",
+        "bi": "I gat {hours} awa i sta yet bifo ples i tudak"
+      },
+      "area": {
+        "en": "Search area updated at {time}",
+        "bi": "Search area i update lo {time}"
+      },
+      "villages": {
+        "en": "{count} communities may need to be notified",
+        "bi": "I gat {count} komuniti we maet yumi nid blo givim toksave lo olgeta"
+      },
+      "forTime": {
+        "en": "Estimate for {time}, Vanuatu time",
+        "bi": "Estimet blo {time}, folem taem blo Vanuatu"
+      },
+      "seen": {
+        "en": "Last seen near {place} at {time}.",
+        "bi": "Las taem oli luk hem klosap lo {place} lo {time}."
+      },
+      "trip": {
+        "en": "Left {start} for {destination} at {time}.",
+        "bi": "Hemi aot lo {start} lo {time} blo go lo {destination}."
+      },
+      "current": {
+        "en": "Estimated position at {time}: {coords}.",
+        "bi": "Lo {time}, maet hemi sta lo {coords}."
+      },
+      "past": {
+        "en": "Possible earlier position at {time}: {coords}.",
+        "bi": "Lo {time}, maet hemi bin sta lo {coords}."
+      },
+      "forecast": {
+        "en": "Forecast position for {time}: {coords}.",
+        "bi": "Lo {time}, maet hemi go kasem {coords}."
+      },
+      "noShip": {
+        "en": "No ship signals were received from Vanuatu waters in the last {hours} hours. Ships may still be there.",
+        "bi": "Lo las {hours} awa yumi no kasem signal blo eni sip lo solwota blo Vanuatu. Maet i gat sip i sta yet."
+      }
+    },
+    "safety": {
+      "warn": {
+        "en": "This is an estimate, not a sighting. They may be outside the coloured area.",
+        "bi": "Hemia wan estimet nomo. I no minim se wan man i luk hem lo ples ya. Maet hemi sta aotsaed lo eria we i gat kala lo map."
+      },
+      "short": {
+        "en": "Estimated position. No sighting confirmed.",
+        "bi": "Hemia wan estimet nomo. I no gat man i konfemem se oli luk hem lo ples ya."
+      },
+      "past": {
+        "en": "It does not show where they are now.",
+        "bi": "Map ya i no soem wea hemi sta naoia."
+      },
+      "future": {
+        "en": "This shows a possible future position.",
+        "bi": "Map ya i soem ples we maet hemi go kasem afta."
+      },
+      "noGo": {
+        "en": "Do not go out to search alone, at night or in rough sea.",
+        "bi": "No go lukaotem hem lo solwota yu wan. No go lo naet o taem solwota i raf."
+      },
+      "planning": {
+        "en": "For search planning only, not for navigation.",
+        "bi": "Yusum map ya blo mekem plan blo search nomo. No yusum blo ronem bot."
+      },
+      "training": {
+        "en": "Example with saved weather, not a real incident.",
+        "bi": "Hemia wan example nomo wetem data blo weta we oli sevem finis. I no wan tru report."
+      },
+      "exercise": {
+        "en": "Training example, not a real incident",
+        "bi": "Example blo trening nomo. I no wan tru report."
+      },
+      "change": {
+        "en": "The search area keeps moving. Make a new report before each search.",
+        "bi": "Search area i save muv. Mekem wan niufala report bifo wanwan search."
+      },
+      "noAlert": {
+        "en": "This tool does not automatically contact emergency services. Call them directly.",
+        "bi": "Taem yu putum info lo tool ya, hemi no minim se ol emergency service oli kasem report finis. Yu mas ringim olgeta."
+      },
+      "survival": {
+        "en": "This tool cannot tell whether a missing person is alive.",
+        "bi": "Tool ya i no save talem se man we i lus i sta laef yet o nogat."
+      },
+      "noSurvival": {
+        "en": "This is the chance of finding them during this planned search. It says nothing about survival.",
+        "bi": "Janis ya hemi blo faenem hem lo search ya nomo. Hemi no talem se man ya i sta laef yet o nogat."
+      },
+      "noWait": {
+        "en": "Do not wait for the map to finish. Call for help now.",
+        "bi": "No wet blo map i finis. Ring blo askem help naoia."
+      }
+    },
+    "voice": {
+      "welcome": {
+        "en": "Is someone missing at sea, or has a boat still not arrived? Answer these three short questions. If you are unsure, say so.",
+        "bi": "I gat wan man i lus lo solwota o wan bot i no kasem ples we hemi spos blo go lo hem yet? Anserem 3 smol kwestin ya nomo. Sapos yu no sua, talem nomo se yu no sua."
+      },
+      "where": {
+        "en": "If you don’t know the exact place, mark the area. For a trip, give the departure point and intended destination.",
+        "bi": "Sapos yu no save stret ples we hemi lus lo hem, yu save makem eria we yu ting se hemi bin sta lo hem. Sapos hemi bin travel, putum ples we hemi aot lo hem mo ples we hemi spos blo go lo hem."
+      },
+      "time": {
+        "en": "It’s okay if you don’t remember exactly. Choose a part of the day or say you don’t know.",
+        "bi": "Sapos yu no tingbaot stret taem, i oraet. Jusum nomo sapos hemi bin lo moning, medeldei, aftanun o naet. Sapos yu no save, pres lo “Mi no save”."
+      },
+      "how": {
+        "en": "Wind, tides and ocean currents can carry a person or boat away from the last known place. This tool uses what you tell us and data about the wind and sea to estimate where they may be.",
+        "bi": "Taem wan man o wan bot i lus lo solwota, hemi no minim se bae hemi sta lo sem ples ya nomo. Win, taed mo karen blo solwota oli save karem hem go longwe. So wanem nao tool ya i mekem? Hemi tekem ol info we yu givim, wetem ol data blo win mo solwota, blo traem faenemaot wijwan lo ol eria nao maet hemi sta lo hem."
+      },
+      "legend": {
+        "en": "The colours show the areas where they might be. Dark red is the first priority, orange is next, then yellow. They could also be outside these areas.",
+        "bi": "Ol kala lo map oli soem ol eria we maet hemi sta lo hem. Dak red hemia fas eria blo ol Rescue Team oli jekem. Afta i kam lo orange, mo yelo. Be tingbaot se maet hemi sta aotsaed lo ol eria ya tu."
+      },
+      "why": {
+        "en": "Why is the estimate far from where they were last seen? Wind and currents may have moved them since then.",
+        "bi": "Maet yu sta askem se from wanem nao map i soem ples ya taem las ples we oli luk hem i stap longwe lo hem? Stat lo taem we oli luk hem laswan kam kasem naoia, win mo solwota oli save karem hem go lo wan narafala saed finis."
+      },
+      "accuracy": {
+        "en": "This map does not mean anyone has been found. It estimates where to look using the available information.",
+        "bi": "Plis tingbaot gud samting ya. Map ya i no minim se yumi faenem hem finis o yumi save stret ples we hemi sta lo hem. Yumi sta yusum ol data we yumi gat blo traem faenemaot wijwan lo ol eria nao i gat moa janis se hemi sta lo hem. Hemia wan estimet nomo."
+      },
+      "community": {
+        "en": "If you know people in these villages, ask them to keep a lookout from shore. Ask them to contact Police or Maritime promptly if they see something that may be related.",
+        "bi": "Sapos yu gat famli, fren o yu save wan man lo ol vilej ya, traem kontaktem olgeta mo givim toksave blo oli lukaot gud lo saed blo soa. Sapos oli luk eni samting we maet i gat connection wetem man o bot we i lus ya, talem lo olgeta blo kontaktem Polis o Maritime kwiktaem."
+      },
+      "rough": {
+        "en": "The sea is rough. We know you want to look for your family. Please keep yourself and others safe. Contact Police or Maritime and follow their advice.",
+        "bi": "Solwota i raf. Yumi save se yu wantem tumas blo go lukaotem famli blo yu. Be plis, no putum laef blo yu mo laef blo ol narafala man lo risk tu. Kontaktem Polis o Maritime mo folem ol advaes blo olgeta."
+      },
+      "urgent": {
+        "en": "If you have not called Maritime, please call 114 now. Do not wait for the calculation. Entering information here does not alert Police or Maritime.",
+        "bi": "Sapos yu no ringim Maritime yet, plis ringim olgeta lo 114 naoia. No wet blo tool ya i finis kalkuletem search area. Taem yu putum ol info blo yu lo tool ya, hemi no minim se Polis o Maritime oli kasem report blo yu finis. Yu mas kontaktem olgeta."
+      },
+      "offline": {
+        "en": "There seems to be a connection problem. If saved data are available, the tool can try to use them. Do not wait for internet access. Call Maritime on 114 if you have phone signal.",
+        "bi": "I luk olsem se internet i gat problem. Sapos tool ya i gat ol data we hemi sevem finis, bae hemi traem yusum olgeta fastaem. Be no wet lo internet blo kambak. Sapos yu gat phone signal, ringim Maritime lo 114 naoia."
+      },
+      "survival": {
+        "en": "The tool cannot tell if someone is alive. It can estimate where to look. Contact the team leading the search for the latest update.",
+        "bi": "Tool ya i no save talem se man ya i sta laef yet o nogat. Wanem we hemi save mekem hemi blo helpem yumi faenemaot ol eria we maet hemi sta lo hem. Plis kontaktem ol man we oli sta lidim search blo kasem ol latest update."
+      }
+    },
+    "people": {
+      "whereOne": {
+        "en": "Where was the person last seen?",
+        "bi": "Las taem oli luk hem lo wea?"
+      },
+      "whereTwo": {
+        "en": "Where were the two people last seen?",
+        "bi": "Las taem oli luk tufala lo wea?"
+      },
+      "whereMany": {
+        "en": "Where was the group last seen?",
+        "bi": "Las taem oli luk olgeta lo wea?"
+      },
+      "whereBoat": {
+        "en": "Where was the boat last seen?",
+        "bi": "Las taem oli luk bot ya lo wea?"
+      },
+      "whereUnknown": {
+        "en": "Where was the last sighting?",
+        "bi": "Las ples we oli luk man o bot ya hemia wea?"
+      },
+      "one": {
+        "en": "They may be near {place}.",
+        "bi": "Maet hemi sta klosap lo {place}."
+      },
+      "two": {
+        "en": "The two of them may be near {place}.",
+        "bi": "Maet tufala i sta klosap lo {place}."
+      },
+      "many": {
+        "en": "The group may be near {place}.",
+        "bi": "Maet olgeta oli sta klosap lo {place}."
+      },
+      "boat": {
+        "en": "The boat may be near {place}.",
+        "bi": "Maet bot ya i sta klosap lo {place}."
+      },
+      "neutral": {
+        "en": "The possible location is near {place}.",
+        "bi": "Ples we map i soem i klosap lo {place}. Hemia wan estimet nomo."
+      }
+    },
+    "calendar": {
+      "sun": {
+        "en": "Sunday",
+        "bi": "Sande"
+      },
+      "mon": {
+        "en": "Monday",
+        "bi": "Mande"
+      },
+      "tue": {
+        "en": "Tuesday",
+        "bi": "Tusde"
+      },
+      "wed": {
+        "en": "Wednesday",
+        "bi": "Wenesde"
+      },
+      "thu": {
+        "en": "Thursday",
+        "bi": "Tasde"
+      },
+      "fri": {
+        "en": "Friday",
+        "bi": "Fraede"
+      },
+      "sat": {
+        "en": "Saturday",
+        "bi": "Satede"
+      },
+      "jan": {
+        "en": "January",
+        "bi": "Januari"
+      },
+      "feb": {
+        "en": "February",
+        "bi": "Februari"
+      },
+      "mar": {
+        "en": "March",
+        "bi": "Maj"
+      },
+      "apr": {
+        "en": "April",
+        "bi": "Eprel"
+      },
+      "may": {
+        "en": "May",
+        "bi": "Mei"
+      },
+      "jun": {
+        "en": "June",
+        "bi": "Jun"
+      },
+      "jul": {
+        "en": "July",
+        "bi": "Julae"
+      },
+      "aug": {
+        "en": "August",
+        "bi": "Okis"
+      },
+      "sep": {
+        "en": "September",
+        "bi": "Septemba"
+      },
+      "oct": {
+        "en": "October",
+        "bi": "Oktoba"
+      },
+      "nov": {
+        "en": "November",
+        "bi": "Novemba"
+      },
+      "dec": {
+        "en": "December",
+        "bi": "Disemba"
+      }
+    },
+    "message": {
+      "test": {
+        "en": "EXAMPLE ONLY. No real incident.",
+        "bi": "EXAMPLE NOMO. Hemia i no wan tru report."
+      },
+      "last": {
+        "en": "Last known location: {place}.",
+        "bi": "Las ples we yumi save hemi bin sta lo hem, {place}."
+      },
+      "estimate": {
+        "en": "Estimate for {time} Vanuatu time. Position {coords}. This is not a confirmed sighting.",
+        "bi": "Estimet blo {time} lo Vanuatu. Mak lo map hemia {coords}. I no minim se wan man i luk hem longwe."
+      },
+      "found": {
+        "en": "Found {item} near {place} at {time}.",
+        "bi": "Oli faenem {item} klosap lo {place} lo {time}."
+      },
+      "possible": {
+        "en": "Possible sighting near {place} at {time}.",
+        "bi": "Maet wan man i luk hem klosap lo {place} lo {time}."
+      },
+      "reportTime": {
+        "en": "Report prepared at {prepared}. Map estimate for {selected}.",
+        "bi": "Oli mekem report lo {prepared}. Map i soem estimet blo {selected}."
+      },
+      "only": {
+        "en": "Do not use the map to steer a boat.",
+        "bi": "No yusum map ya blo ronem bot."
+      },
+      "uncertain": {
+        "en": "The data used for this estimate are incomplete.",
+        "bi": "Yumi no gat ful data blo mekem estimet ya."
+      },
+      "source": {
+        "en": "Saved weather data from {time}.",
+        "bi": "Data blo weta we oli sevem lo {time}."
+      },
+      "draft": {
+        "en": "Message ready. It has not been sent.",
+        "bi": "Mesej i redi. Yu no sendem yet."
+      },
+      "smsHint": {
+        "en": "Choose who to send this message to.",
+        "bi": "Jusum hu nao yu wantem sendem mesej ya lo hem."
+      },
+      "noContact": {
+        "en": "Making a report here does not notify the Police.",
+        "bi": "Taem yu mekem report lo tool ya, tool i no sendem stret i go lo Polis."
+      }
+    }
+  }
+}
